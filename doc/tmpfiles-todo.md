@@ -13,16 +13,17 @@ files or common packages already rely on, last what few will miss.
 
 * `C+`, which is read as `C`
 * `z` and `Z` only set the SELinux label when `restorecon` is installed
-* Modifiers `-` (do not fail), `=` (remove what is of another type),
-  `~` (base64 argument), and `^` (credential as argument)
+* Modifiers `=` (remove what is of another type), `~` (base64
+  argument), and `^` (credential as argument).  `-` (do not fail) has
+  nothing to do, tmpfiles never exits with an error for an entry
 * Quoted paths, a path with a space in it cannot be written
 
 
 2. Command line
 ---------------
 
-Missing options: `--root`, `--replace`, `--dry-run`, `--purge`,
-`--graceful`, and `--cat-config`.
+Missing options: `--root`, `--replace`, `--purge`, `--graceful`, and
+`--cat-config`.
 
 
 3. Smaller things

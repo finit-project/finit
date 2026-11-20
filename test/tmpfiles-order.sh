@@ -25,3 +25,14 @@ run "mkdir $DIR; echo old > $DIR/file"
 run "/libexec/finit/tmpfiles --create --remove $CONF"
 
 assert "The old file is removed, a new one created" "$(texec cat $DIR/file)" = "new"
+
+sep
+say 'With --dry-run it only tells what it would do, in that order'
+run "cat > $CONF" <<CONF
+f  $DIR/dry  - - - - text
+r  $DIR/file
+d  $DIR/sub  - - - 1d
+CONF
+out=$(texec /libexec/finit/tmpfiles --dry-run --create --remove --clean "$CONF")
+assert "What it would do" "$(echo "$out" | tr '\n' ';')" = "remove r $DIR/file;clean d $DIR/sub, older than 1d;create f $DIR/dry text;create d $DIR/sub;"
+assert "Nothing is done"  "$(texec ls $DIR)" = "file"

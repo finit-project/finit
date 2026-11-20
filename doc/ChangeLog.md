@@ -22,6 +22,8 @@ All relevant changes are documented in this file.
   `%w`, `%W`, `%B`, `%M`, and `%A`.  Before, an entry with a `%`
   in the path was skipped.  **Note:** a literal `%` in such an argument,
   e.g. in a `w` entry for `core_pattern`, must now be written `%%`
+- tmpfiles: add `-n`, `--dry-run`, to show the entries that would be run,
+  in the order they would be, without doing anything
 - tmpfiles: add the `t` and `T` entries, to set extended attributes on
   a path, `T` also on everything below it
 - tmpfiles: add the `h` and `H` entries, to set file attributes as with

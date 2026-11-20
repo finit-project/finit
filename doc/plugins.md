@@ -31,6 +31,11 @@ For your convenience a set of *optional* plugins are available:
   files distributed with Finit.  It is read first but can be overridden
   by any of the standard tmpfiles.d directories, e.g. `/etc/tmpfiles.d`.
 
+  To see what the files on a system amount to, without anything being
+  done, add `--dry-run`:
+
+        /libexec/finit/tmpfiles --dry-run --create --remove --boot
+
   The age of an entry, e.g. `10d` below, is used only by `tmpfiles
   --clean`, which Finit never runs on its own:
 
