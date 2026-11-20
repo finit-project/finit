@@ -84,6 +84,7 @@ EXTRA_DIST		+= testserv.sh
 EXTRA_DIST		+= tmpfiles-acl.sh
 EXTRA_DIST		+= tmpfiles-arg.sh
 EXTRA_DIST		+= tmpfiles-perm.sh
+EXTRA_DIST		+= tmpfiles-order.sh
 EXTRA_DIST		+= unexpected-restart.sh
 EXTRA_DIST		+= dbus-auth.sh
 EXTRA_DIST		+= dbus-authz.sh
@@ -164,6 +165,7 @@ TESTS			+= testserv.sh
 TESTS			+= tmpfiles-acl.sh
 TESTS			+= tmpfiles-arg.sh
 TESTS			+= tmpfiles-perm.sh
+TESTS			+= tmpfiles-order.sh
 endif
 TESTS			+= unexpected-restart.sh
 if DBUS

@@ -249,6 +249,9 @@ All relevant changes are documented in this file.
 - Fix the argument of a tmpfiles entry written in aligned columns, the space
   after the age field ended up in the argument, e.g. in the target of an `L`
   link.  A lone `-` is now read as no argument
+- Fix `tmpfiles --create --remove`, each entry was removed and created in
+  turn, so an `r` entry removed what an entry above it had just created.
+  All of the removing is now done first
 - Fix a lost reload for a service paused mid-reload by a condition in
   flux.  A second reload arriving meanwhile re-parsed the unchanged .conf
   and cleared the pending mark, so the service resumed without ever being
