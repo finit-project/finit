@@ -269,6 +269,9 @@ All relevant changes are documented in this file.
 - Fix tmpfiles entries with an unknown user: `d` skipped the entry, but `f`
   created the file owned by root and `e` set the group anyway.  All of them
   now skip the entry.  An unknown group still only leaves the group as it is
+- Fix mode and owner of tmpfiles entries that ignored them: an `f` entry for
+  a file that exists, the owner of `p`, `b`, and `c` entries, and both for
+  `C`, `z`, and `Z` entries
 - Fix age `0` in a tmpfiles entry, it was read as no age.  As in
   tmpfiles.d(5), `tmpfiles --clean` now empties the directory of such an
   entry
