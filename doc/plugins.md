@@ -24,6 +24,8 @@ For your convenience a set of *optional* plugins are available:
 
   This plugin is a wrapper for the [tmpfiles.d(5)][] implementation that
   Finit has.  Capable but limited: no aging, attributes, or subvolumes.
+  It runs `tmpfiles --create --remove --boot`, so entries marked
+  boot-only with a `!` are run here and at no other time.
 
   By default, `/lib/finit/tmpfiles.d` carries all the default .conf
   files distributed with Finit.  It is read first but can be overridden

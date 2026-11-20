@@ -163,7 +163,7 @@ static void setup(void *arg)
 	kernel_links();
 
 	/* Create all system tmpfiles.d(5) */
-	run_interactive(_PATH_TMPFILES " --create", "Creating required directories and files");
+	run_interactive(_PATH_TMPFILES " --create --remove --boot", "Creating required directories and files");
 
 	/* Set BOOT_TIME UTMP entry */
 	utmp_set_boot();

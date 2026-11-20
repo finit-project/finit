@@ -11,6 +11,10 @@ All relevant changes are documented in this file.
 - `shutdown` now takes a time, `now`, `+MIN`, or `HH:MM`, and a message.
   Finit warns logged-in users as the time approaches, refuses new logins
   from five minutes before, and `shutdown -c` cancels.  Issue #149
+- tmpfiles: entries marked boot-only, with a `!` after the type, are now
+  skipped unless the new `--boot` option is given.  Finit gives it at
+  boot, and now also `--remove`, so `r`, `R`, and `D` entries take effect
+  at boot and no longer need a separate call
 - tmpfiles: add the `a`, `a+`, `A`, and `A+` entries for POSIX ACLs, used
   by for example the tpm2-tss package.  Finit sets them itself, no need
   for libacl or `setfacl`
