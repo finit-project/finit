@@ -254,6 +254,10 @@ static void write_arg(FILE *fp, char *arg)
 		fwrite(arg, sizeof(char), p - arg, fp);
 
 		p++;
+		if (!*p) {		/* A backslash that ends the argument */
+			arg = p - 1;
+			break;
+		}
 		switch (*p) {
 		case '\\':
 			fputc('\\', fp);
