@@ -24,6 +24,8 @@ All relevant changes are documented in this file.
   e.g. in a `w` entry for `core_pattern`, must now be written `%%`
 - tmpfiles: add the `t` and `T` entries, to set extended attributes on
   a path, `T` also on everything below it
+- tmpfiles: add the `h` and `H` entries, to set file attributes as with
+  chattr(1), `H` also on everything below the path
 - tmpfiles: add the `L?` entry, a link that is only made when what it
   points to exists, the same as Finit's own `l` entry
 - tmpfiles: add `--prefix=PATH`, to only run the entries for paths below

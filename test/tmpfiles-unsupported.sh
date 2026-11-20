@@ -19,7 +19,7 @@ test_teardown()
 
 run "cat > $CONF" <<CONF
 d  $DIR
-h  $DIR           - - - - +i
+y  $DIR           - - - - +i
 f  $DIR/%!
 f  $DIR/after
 CONF

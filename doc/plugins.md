@@ -23,7 +23,7 @@ For your convenience a set of *optional* plugins are available:
   file systems must be writable for this plugin to work.
 
   This plugin is a wrapper for the [tmpfiles.d(5)][] implementation that
-  Finit has.  Capable but limited: no attributes or subvolumes.  It
+  Finit has.  Capable but limited: no btrfs subvolumes.  It
   runs `tmpfiles --create --remove --boot`, so entries marked boot-only
   with a `!` are run here and at no other time.
 

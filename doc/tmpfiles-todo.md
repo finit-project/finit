@@ -13,7 +13,6 @@ files or common packages already rely on, last what few will miss.
 
 * `C+`, which is read as `C`
 * `z` and `Z` only set the SELinux label when `restorecon` is installed
-* `h`, `H` for file attributes
 * Modifiers `-` (do not fail), `=` (remove what is of another type),
   `~` (base64 argument), and `^` (credential as argument)
 * Quoted paths, a path with a space in it cannot be written
