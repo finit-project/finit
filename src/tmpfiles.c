@@ -56,6 +56,9 @@ int create_flag = 0;
 int clean_flag = 0;
 int remove_flag = 0;
 
+/* Set for the first of two passes, the second one does the complaining */
+static int quiet;
+
 #define MAX_EXCLUDES 32
 static const char *exclude_prefixes[MAX_EXCLUDES];
 static int num_excludes;
@@ -727,7 +730,8 @@ static void tmpfiles(char *line)
 	if (!path)
 		return;
 	if (strchr(path, '%')) {
-		errx(1, "Path name specifiers unsupported, skipping.");
+		if (!quiet)
+			warnx("Path name specifiers unsupported, skipping %s", path);
 		return;
 	}
 	if (excluded(path))
@@ -796,7 +800,8 @@ static void tmpfiles(char *line)
 		case 'z':
 			break;
 		default:
-			errx(1, "Unsupported tmpfiles command '%s'", type);
+			if (!quiet)
+				warnx("Unsupported tmpfiles command '%s', skipping %s", type, path);
 			return;
 		}
 	}
@@ -1037,7 +1042,8 @@ static void tmpfiles(char *line)
 			globfree(&gl);
 			break;
 		default:
-			errx(1, "Unsupported tmpfiles command '%s'", type);
+			if (!quiet)
+				warnx("Unsupported tmpfiles command '%s', skipping %s", type, path);
 			return;
 		}
 	}
@@ -1214,8 +1220,10 @@ int main(int argc, char *argv[])
 	/* Remove and clean first, or an r entry takes what an f entry above it made */
 	if (create_flag && (clean_flag || remove_flag)) {
 		create_flag = 0;
+		quiet = 1;
 		process(argc - optind, &argv[optind]);
 		create_flag = 1;
+		quiet = 0;
 		clean_flag = remove_flag = 0;
 	}
 	process(argc - optind, &argv[optind]);
