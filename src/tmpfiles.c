@@ -377,25 +377,22 @@ static int fd_chmod(int fd, mode_t mode)
  */
 static int perm_set(int fd, const struct perm *p, int created)
 {
-	mode_t mode = p->mode;
 	int uid = p->uid, gid = p->gid;
+	int chowned = 0;
 	struct stat st;
+	mode_t mode;
 
 	if (fstat(fd, &st))
 		return -1;
 	if (S_ISLNK(st.st_mode))
 		return 0;
 
-	if (!created) {
-		if (p->new_mode)
-			mode = 0;
-		if (p->new_uid)
-			uid = -1;
-		if (p->new_gid)
-			gid = -1;
+	mode = st.st_mode & 07777;
+	if (p->mode && (created || !p->new_mode)) {
+		mode = p->mode;
 
 		/* Keep read, write, and execute only where the path has it for someone */
-		if (mode && p->mask) {
+		if (p->mask && !created) {
 			for (mode_t bits = 0111; bits <= 0444; bits <<= 1) {
 				if (!(st.st_mode & bits))
 					mode &= ~bits;
@@ -404,11 +401,22 @@ static int perm_set(int fd, const struct perm *p, int created)
 				mode &= ~07000;
 		}
 	}
+	if (!created) {
+		if (p->new_uid)
+			uid = -1;
+		if (p->new_gid)
+			gid = -1;
+	}
 
-	if (mode && (st.st_mode & 07777) != mode && fd_chmod(fd, mode))
-		return -1;
-	if ((uid != -1 && st.st_uid != (uid_t)uid) || (gid != -1 && st.st_gid != (gid_t)gid))
-		return fchownat(fd, "", uid, gid, AT_EMPTY_PATH);
+	if ((uid != -1 && st.st_uid != (uid_t)uid) || (gid != -1 && st.st_gid != (gid_t)gid)) {
+		if (fchownat(fd, "", uid, gid, AT_EMPTY_PATH))
+			return -1;
+		chowned = 1;
+	}
+
+	/* A change of owner drops setuid and setgid, so the mode goes last */
+	if ((st.st_mode & 07777) != mode || (chowned && (mode & 06000)))
+		return fd_chmod(fd, mode);
 
 	return 0;
 }

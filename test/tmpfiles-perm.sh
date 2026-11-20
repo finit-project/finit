@@ -90,3 +90,16 @@ sep
 say 'A p entry leaves a path that is not a fifo alone'
 run "echo 'p $DIR/file 0644 root root' > $CONF; /libexec/finit/tmpfiles --create $CONF"
 assert "Not a fifo" "$(texec stat -c '%a %U:%G' $DIR/file)" = "600 sys:bin"
+
+sep
+say 'Setuid survives a change of owner, and ~ can take every bit'
+run "touch $DIR/suid $DIR/none; chmod 4755 $DIR/suid; chmod 111 $DIR/none"
+run "cat > $CONF" <<CONF
+f $DIR/suid 4755  bin sys
+f $DIR/keep -     sys bin
+f $DIR/none ~0600
+CONF
+run "touch $DIR/keep; chmod 2755 $DIR/keep; /libexec/finit/tmpfiles --create $CONF"
+assert "Mode given"     "$(texec stat -c '%a %U:%G' $DIR/suid)" = "4755 bin:sys"
+assert "Mode not given" "$(texec stat -c '%a %U:%G' $DIR/keep)" = "2755 sys:bin"
+assert "Masked to 0"    "$(texec stat -c '%a' $DIR/none)"       = "0"
