@@ -11,7 +11,7 @@ files or common packages already rely on, last what few will miss.
 1. Remaining types and modifiers
 --------------------------------
 
-* `L?`, and `C+`, which is read as `C`
+* `C+`, which is read as `C`
 * `z` and `Z` only set the SELinux label when `restorecon` is installed
 * `t`, `T` for extended attributes and `h`, `H` for file attributes
 * Modifiers `-` (do not fail), `=` (remove what is of another type),

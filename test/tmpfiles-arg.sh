@@ -32,6 +32,16 @@ say 'A lone - is no argument'
 assert "Empty file"   "$(texec stat -c %s $DIR/dash)"  = "0"
 
 sep
+say 'L? only makes the link when what it points to is there'
+run "cat > $CONF" <<CONF
+L? $DIR/there   - - - - /etc/passwd
+L? $DIR/missing - - - - /no/such/file
+CONF
+run "/libexec/finit/tmpfiles --create $CONF"
+assert "Link to a path that is there" "$(texec readlink $DIR/there)" = "/etc/passwd"
+assert "No link to a missing path"    "$(texec sh -c "ls $DIR | grep -c missing")" = "0"
+
+sep
 say 'With --prefix only the entries below it are run'
 run "cat > $CONF" <<CONF
 f $DIR/in/file

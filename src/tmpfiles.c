@@ -1178,6 +1178,8 @@ static void tmpfiles(char *line)
 			plus = 1;
 		else if (*mod == '!')
 			boot = 1;
+		else if (*mod == '?' && type[0] == 'L')
+			type[0] = 'l';	/* What Finit has had as l */
 	}
 	if (boot && !boot_flag)
 		return;
