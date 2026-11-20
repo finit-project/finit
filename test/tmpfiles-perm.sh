@@ -120,3 +120,11 @@ sep
 say 'A new file without a mode is 0644, whatever the umask'
 run "echo 'f $DIR/default' > $CONF; umask 077; /libexec/finit/tmpfiles --create $CONF"
 assert "Default mode" "$(texec stat -c '%a' $DIR/default)" = "644"
+
+sep
+say 'A link to a directory is left alone, without complaints'
+run "mkdir $DIR/real; chmod 700 $DIR/real; ln -s real $DIR/link"
+run "printf 'd $DIR/link 0755\ne $DIR/link 0755\n' > $CONF"
+msg=$(texec sh -c "/libexec/finit/tmpfiles --create $CONF 2>&1")
+assert "No warning"            "$msg" = ""
+assert "Directory as it was"   "$(texec stat -c '%a' $DIR/real)" = "700"

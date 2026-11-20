@@ -1603,7 +1603,9 @@ static void tmpfiles(char *line)
 			mkparent(path, 0755);
 			omask = umask(0);
 			rc = makedir(path, perm.mode ?: 0755);
-			if (!rc && perm_path(path, &perm, strc, O_RDONLY | O_DIRECTORY))
+			/* A link to a directory is not followed, and nothing to warn about */
+			if (!rc && perm_path(path, &perm, strc, O_RDONLY | O_DIRECTORY) &&
+			    !(errno == ENOTDIR && !lstat(path, &ast) && S_ISLNK(ast.st_mode)))
 				warn("Failed setting mode/owner on %s", path);
 			umask(omask);
 			break;

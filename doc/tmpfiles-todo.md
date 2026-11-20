@@ -33,8 +33,6 @@ Missing options: `--root`, `--replace`, `--dry-run`, `--purge`,
   in `/etc` should run before `50-y.conf` in `/usr/lib`
 * `a` and `A` handle an ACL of at most 32 entries, a path with more is
   left as it is, with a warning
-* A `d` or `e` entry for a path that is a link to a directory warns
-  that mode and owner could not be set
 * An `x` or `X` entry with an age should have what it names cleaned
   by that age, the age is not read
 * The `%T` and `%V` specifiers are always `/tmp` and `/var/tmp`, they
