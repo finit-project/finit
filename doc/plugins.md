@@ -54,8 +54,9 @@ For your convenience a set of *optional* plugins are available:
 
   Cleaning stays on the file system of the directory, and it leaves
   what `x` and `X` entries name.  A file is kept as long as one of its
-  access, change, and modification times is newer than the age.  With
-  the age `0` everything in the directory is removed.
+  access, birth, change, and modification times is newer than the age,
+  or those the age names, as in `aAmM:10d` for access and modification
+  time only.  With the age `0` everything in the directory is removed.
 
 > [!NOTE]
 > On an embedded system both `/var` and `/run` can be `tmpfs` RAM

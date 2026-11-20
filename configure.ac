@@ -40,7 +40,7 @@ AC_PROG_MKDIR_P
 
 # Configuration.
 AC_CHECK_HEADERS([termios.h sys/ioctl.h mntent.h sys/sysmacros.h])
-AC_CHECK_FUNCS([strstr getopt getmntent getmntent_r close_range])
+AC_CHECK_FUNCS([strstr getopt getmntent getmntent_r close_range statx])
 
 # Check for uint[8,16,32]_t
 AC_TYPE_UINT8_T

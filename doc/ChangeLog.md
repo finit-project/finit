@@ -21,6 +21,11 @@ All relevant changes are documented in this file.
   and the user ones `%u`, `%U`, `%g`, `%G`.  Before, an entry with a `%`
   in the path was skipped.  **Note:** a literal `%` in such an argument,
   e.g. in a `w` entry for `core_pattern`, must now be written `%%`
+- tmpfiles: the age of an entry can now have several units, as in
+  `1d12h`, also `ms`, `us`, and `min`.  New are the `~` prefix, to keep
+  what is right in the directory, and a choice of the timestamps to go
+  by, as in `aAmM:10d`.  The birth time of a file now counts too, like
+  its other timestamps, when the file system has one
 - tmpfiles: the `v`, `q`, and `Q` entries now make a plain directory, like
   `d`.  Finit has no support for btrfs subvolumes, and before the entries
   were skipped as unsupported

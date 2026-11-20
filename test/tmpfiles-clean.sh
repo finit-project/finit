@@ -64,3 +64,38 @@ d $DIR/none
 CONF
 assert_left $DIR/zero ""
 assert_left $DIR/none "file "
+
+sep
+say 'Ages with several units, and ms'
+run "mkdir -p $DIR/units $DIR/msec $DIR/long $DIR/level/sub $DIR/by-all $DIR/by-m"
+run "touch $DIR/units/file $DIR/msec/file $DIR/long/file"
+run "touch $DIR/level/file $DIR/level/sub/file $DIR/by-all/file $DIR/by-m/file"
+sleep 2
+clean <<CONF
+d $DIR/units  - - - 0m1s
+d $DIR/msec   - - - 1500ms
+d $DIR/long   - - - 1h1s
+CONF
+assert_left $DIR/units  ""
+assert_left $DIR/msec   ""
+assert_left $DIR/long   "file "
+
+sep
+say 'With ~ what is right in the directory is kept'
+clean <<CONF
+d $DIR/level - - - ~1s
+CONF
+assert_left $DIR/level     "file sub "
+assert_left $DIR/level/sub ""
+
+sep
+say 'The timestamps to go by can be chosen, here not the change time'
+run "cat > $CONF" <<CONF
+d $DIR/by-all - - - 1s
+d $DIR/by-m   - - - am:1s
+d $DIR/by-all - - - AM:1s
+d $DIR/by-all - - - :1s
+CONF
+run "chmod 600 $DIR/by-all/file $DIR/by-m/file; /libexec/finit/tmpfiles --clean $CONF"
+assert_left $DIR/by-all "file "
+assert_left $DIR/by-m   ""
