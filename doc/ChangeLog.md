@@ -11,6 +11,9 @@ All relevant changes are documented in this file.
 - `shutdown` now takes a time, `now`, `+MIN`, or `HH:MM`, and a message.
   Finit warns logged-in users as the time approaches, refuses new logins
   from five minutes before, and `shutdown -c` cancels.  Issue #149
+- tmpfiles: add the `a`, `a+`, `A`, and `A+` entries for POSIX ACLs, used
+  by for example the tpm2-tss package.  Finit sets them itself, no need
+  for libacl or `setfacl`
 - The `restart_sec:` option of the line-based format is now spelled
   `restart-sec:`, kebab-case like every other setting.  The old spelling
   is still accepted
