@@ -29,9 +29,6 @@ user to call it from cron.
   mode
 * User and group `:name`, only when creating: looked up as the name
   `:name`, which fails.  For `d` the directory is then not created
-* An unknown group becomes root, an unknown user makes `d` skip the
-  entry while `e` and `f` go on.  Warn and leave the owner alone in
-  all of them
 
 
 3. Mode and owner not applied

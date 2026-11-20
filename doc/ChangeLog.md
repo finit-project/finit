@@ -263,6 +263,9 @@ All relevant changes are documented in this file.
   file or in the files after it.  Such an entry is now skipped with a warning
 - Fix `tmpfiles --clean` cleaning other file systems mounted below the
   directory of an entry, it now stays on the file system of the directory
+- Fix tmpfiles entries with an unknown user: `d` skipped the entry, but `f`
+  created the file owned by root and `e` set the group anyway.  All of them
+  now skip the entry.  An unknown group still only leaves the group as it is
 - Fix age `0` in a tmpfiles entry, it was read as no age.  As in
   tmpfiles.d(5), `tmpfiles --clean` now empties the directory of such an
   entry

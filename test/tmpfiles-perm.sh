@@ -39,3 +39,14 @@ assert_perm "d $DIR - bin"           750  bin:daemon
 assert_perm "d $DIR - - sys"         750  bin:sys
 assert_perm "e $DIR"                 750  bin:sys
 assert_perm "d $DIR 1777 root root"  1777 root:root
+
+sep
+say 'An unknown user skips the entry, an unknown group only the group'
+run "cat > $CONF" <<CONF
+d $DIR/user  0755 nosuchuser
+f $DIR/file  0644 nosuchuser
+d $DIR/group 0750 bin nosuchgroup
+CONF
+run "/libexec/finit/tmpfiles --create $CONF"
+assert "Only the entry with a known user is created" "$(texec ls $DIR)" = "group"
+assert "With its mode and user" "$(texec stat -c '%a %U:%G' $DIR/group)" = "750 bin:root"

@@ -331,8 +331,7 @@ static int parse_uid(const char *user)
 
 /**
  * Parse group string - supports both names and numeric GIDs.
- * Returns GID on success, 0 for an unknown group, and -1 when no
- * group is given.
+ * Returns GID on success, -1 on failure or when no group is given.
  */
 static int parse_gid(const char *group)
 {
@@ -347,9 +346,7 @@ static int parse_gid(const char *group)
 		return val;
 
 	/* Not numeric, look up by name */
-	val = getgroup(group);
-
-	return val < 0 ? 0 : val;
+	return getgroup(group);
 }
 
 /* What the x and X entries keep from being cleaned */
@@ -769,6 +766,7 @@ static void tmpfiles(char *line)
 	int major, minor;
 	int strc, rc = 0;
 	int plus = 0, boot = 0;
+	int uid, gid;
 	mode_t mode = 0;
 	FILE *fp = NULL;
 	char buf[1024];
@@ -817,6 +815,20 @@ static void tmpfiles(char *line)
 	group = strtok(NULL, "\t ");
 	if (group && !strcmp(group, "-"))
 		group = NULL;
+
+	/*
+	 * Quiet about it, Finit's own files have entries for users of
+	 * services that may not be installed, and for the utmp group
+	 */
+	uid = parse_uid(user);
+	if (user && uid < 0) {
+		if (debug)
+			warnx("Unknown user %s, skipping %s", user, path);
+		return;
+	}
+	gid = parse_gid(group);
+	if (group && gid < 0 && debug)
+		warnx("Unknown group %s, not setting the group of %s", group, path);
 
 	age = strtok(NULL, "\t ");
 	arg = strtok(NULL, "\n");
@@ -948,30 +960,19 @@ static void tmpfiles(char *line)
 			break;
 		case 'd':
 		case 'D': {
-			int uid, gid;
 			mode_t omask;
 
 			mkparent(path, 0755);
 			omask = umask(0);
-			uid = parse_uid(user);
-			if (!user || uid >= 0) {
-				gid = parse_gid(group);
-
-				rc = makedir(path, mode ?: 0755);
-				if (!rc && dirperm(path, mode, uid, gid))
-					warn("Failed setting mode/owner on %s", path);
-			}
+			rc = makedir(path, mode ?: 0755);
+			if (!rc && dirperm(path, mode, uid, gid))
+				warn("Failed setting mode/owner on %s", path);
 			umask(omask);
 			break;
 		}
-		case 'e': {
-			int uid, gid;
-
+		case 'e':
 			if (glob(path, GLOB_NOESCAPE, NULL, &gl))
 				break;
-
-			uid = parse_uid(user);
-			gid = parse_gid(group);
 
 			for (size_t i = 0; i < gl.gl_pathc; i++) {
 				char *p = gl.gl_pathv[i];
@@ -982,11 +983,10 @@ static void tmpfiles(char *line)
 			}
 			globfree(&gl);
 			break;
-		}
 		case 'f':
 		case 'F': {
 			int flags = O_WRONLY | O_CREAT | O_NOFOLLOW | O_CLOEXEC;
-			int fd, uid, gid;
+			int fd;
 
 			if (plus || type[0] == 'F') {
 				flags |= O_TRUNC;	/* create or truncate */
@@ -1012,8 +1012,6 @@ static void tmpfiles(char *line)
 
 			write_arg(fp, arg);
 
-			uid = parse_uid(user);
-			gid = parse_gid(group);
 			if (fdperm(fd, mode, uid, gid))
 				warn("Failed setting mode/owner on %s", path);
 
