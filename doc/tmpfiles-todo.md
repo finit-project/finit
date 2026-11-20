@@ -21,15 +21,7 @@ user to call it from cron.
   glob in the path is not cleaned
 
 
-2. Subvolumes
--------------
-
-`v`, `q`, and `Q` are skipped as unsupported.  systemd makes a plain
-directory when the file system is not btrfs, doing the same gets
-distribution files with these entries to work.
-
-
-3. Specifiers
+2. Specifiers
 -------------
 
 A path with `%` in it is skipped, also the escaped `%%`.  The ones that
@@ -39,7 +31,7 @@ and `%V`.  This is the largest gap for using such files unchanged, and
 the most work.
 
 
-4. Remaining types and modifiers
+3. Remaining types and modifiers
 --------------------------------
 
 * `L?`, and `C+`, which is read as `C`
@@ -50,7 +42,7 @@ the most work.
 * Quoted paths, a path with a space in it cannot be written
 
 
-5. Command line
+4. Command line
 ---------------
 
 Missing options: `--prefix`, `--root`, `--replace`, `--dry-run`,
@@ -59,7 +51,7 @@ is the useful one, for packages that run `tmpfiles --create` on only
 their own paths.
 
 
-6. Smaller things
+5. Smaller things
 ------------------
 
 * Files are processed one directory at a time.  tmpfiles.d(5) sorts

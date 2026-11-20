@@ -103,3 +103,15 @@ run "touch $DIR/keep; chmod 2755 $DIR/keep; /libexec/finit/tmpfiles --create $CO
 assert "Mode given"     "$(texec stat -c '%a %U:%G' $DIR/suid)" = "4755 bin:sys"
 assert "Mode not given" "$(texec stat -c '%a %U:%G' $DIR/keep)" = "2755 sys:bin"
 assert "Masked to 0"    "$(texec stat -c '%a' $DIR/none)"       = "0"
+
+sep
+say 'v, q, and Q entries make a plain directory, like d'
+run "cat > $CONF" <<CONF
+v $DIR/v 0750 bin sys
+q $DIR/q 0700 sys bin
+Q $DIR/Q
+CONF
+run "/libexec/finit/tmpfiles --create $CONF"
+assert "v" "$(texec stat -c '%F %a %U:%G' $DIR/v)" = "directory 750 bin:sys"
+assert "q" "$(texec stat -c '%F %a %U:%G' $DIR/q)" = "directory 700 sys:bin"
+assert "Q" "$(texec stat -c '%F %a %U:%G' $DIR/Q)" = "directory 755 root:root"

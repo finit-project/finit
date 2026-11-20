@@ -15,6 +15,9 @@ All relevant changes are documented in this file.
   skipped unless the new `--boot` option is given.  Finit gives it at
   boot, and now also `--remove`, so `r`, `R`, and `D` entries take effect
   at boot and no longer need a separate call
+- tmpfiles: the `v`, `q`, and `Q` entries now make a plain directory, like
+  `d`.  Finit has no support for btrfs subvolumes, and before the entries
+  were skipped as unsupported
 - tmpfiles: add the `:` prefix for mode, user, and group, to set them only
   on a path the entry creates, and the `~` prefix for the mode, to drop
   read, write, or execute where the existing path has it for no one

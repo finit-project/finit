@@ -884,6 +884,10 @@ static void tmpfiles(char *line)
 	if (boot && !boot_flag)
 		return;
 
+	/* No btrfs subvolumes, a plain directory as tmpfiles.d(5) has for other file systems */
+	if (strchr("vqQ", type[0]))
+		type[0] = 'd';
+
 	path = strtok(NULL, "\t ");
 	if (!path)
 		return;
