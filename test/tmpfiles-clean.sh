@@ -40,3 +40,16 @@ CONF
 assert_left $DIR/young   "file "
 assert_left $DIR/old     "mnt "
 assert_left $DIR/old/mnt "file "
+
+sep
+say 'x keeps a path and what is in it, X only the path itself'
+run "mkdir -p $DIR/keep/all $DIR/keep/dir; touch $DIR/keep/file $DIR/keep/all/file $DIR/keep/dir/file"
+sleep 2
+clean <<CONF
+d $DIR/keep - - - 1s
+x $DIR/keep/a*
+X $DIR/keep/dir/
+CONF
+assert_left $DIR/keep     "all dir "
+assert_left $DIR/keep/all "file "
+assert_left $DIR/keep/dir ""

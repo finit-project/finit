@@ -26,6 +26,7 @@
 #include <dirent.h>
 #include <endian.h>
 #include <fcntl.h>
+#include <fnmatch.h>
 #include <ftw.h>
 #include <getopt.h>
 #include <glob.h>
@@ -351,6 +352,49 @@ static int parse_gid(const char *group)
 	return val < 0 ? 0 : val;
 }
 
+/* What the x and X entries keep from being cleaned */
+struct keep {
+	char *pattern;
+	int   self;		/* X, the path but not what is in it */
+};
+
+static struct keep *keeps;
+static int num_keeps;
+static int collect;		/* Pass that only gathers the above */
+
+static void keep_add(const char *pattern, int self)
+{
+	struct keep *k;
+
+	k = realloc(keeps, (num_keeps + 1) * sizeof(*k));
+	if (!k)
+		return;
+
+	keeps = k;
+	k = &keeps[num_keeps];
+	k->pattern = strdup(pattern);
+	k->self    = self;
+	if (!k->pattern)
+		return;
+
+	/* The paths from nftw() have no slash at the end */
+	for (size_t len = strlen(k->pattern); len > 1 && k->pattern[len - 1] == '/'; len--)
+		k->pattern[len - 1] = 0;
+	num_keeps++;
+}
+
+static int kept(const char *path)
+{
+	for (int i = 0; i < num_keeps; i++) {
+		struct keep *k = &keeps[i];
+
+		if (!fnmatch(k->pattern, path, FNM_PATHNAME | (k->self ? 0 : FNM_LEADING_DIR)))
+			return 1;
+	}
+
+	return 0;
+}
+
 /* Globals for do_clean() callback - nftw doesn't support user data */
 static time_t clean_age;
 static time_t clean_now;
@@ -380,7 +424,10 @@ static int do_clean(const char *fpath, const struct stat *sb, int tflag, struct 
 	if (!is_dir && clean_now - sb->st_ctime < clean_age)
 		return 0;	/* ctime is too new, keep it (files only) */
 
-	if (remove(fpath) && errno != ENOENT && errno != EBUSY)
+	if (kept(fpath))
+		return 0;
+
+	if (remove(fpath) && errno != ENOENT && errno != EBUSY && errno != ENOTEMPTY)
 		warn("Failed cleaning %s", fpath);
 
 	return 0;
@@ -747,6 +794,11 @@ static void tmpfiles(char *line)
 	}
 	if (excluded(path))
 		return;
+	if (collect) {
+		if (type[0] == 'x' || type[0] == 'X')
+			keep_add(path, type[0] == 'X');
+		return;
+	}
 
 	token = strtok(NULL, "\t ");
 	if (token) {
@@ -805,7 +857,7 @@ static void tmpfiles(char *line)
 			break;
 		case 'X':
 		case 'x':
-			/* handled by clean_flag (--clean) */
+			/* see kept(), used with --clean */
 			break;
 		case 'Z':
 		case 'z':
@@ -832,10 +884,6 @@ static void tmpfiles(char *line)
 				clean_age = max_age;
 				clean_now = time(NULL);
 				nftw(path, do_clean, 20, FTW_DEPTH | FTW_PHYS | FTW_MOUNT);
-				break;
-			case 'x':
-			case 'X':
-				/* exclusion patterns - not yet implemented */
 				break;
 			default:
 				break;
@@ -1037,7 +1085,7 @@ static void tmpfiles(char *line)
 			break;
 		case 'X':
 		case 'x':
-			/* handled by clean_flag (--clean) */
+			/* see kept(), used with --clean */
 			break;
 		case 'Z':
 			opts = "-R";
@@ -1233,6 +1281,13 @@ int main(int argc, char *argv[])
 	if (create_flag + clean_flag + remove_flag == 0) {
 		fprintf(stderr, "You need to specify at least one of --clean, --create, or --remove.\n");
 		return 1;
+	}
+
+	/* Cleaning needs every x and X entry, also those in files not yet read */
+	if (clean_flag) {
+		collect = quiet = 1;
+		process(argc - optind, &argv[optind]);
+		collect = quiet = 0;
 	}
 
 	/* Remove and clean first, or an r entry takes what an f entry above it made */

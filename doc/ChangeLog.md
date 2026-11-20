@@ -15,6 +15,8 @@ All relevant changes are documented in this file.
   skipped unless the new `--boot` option is given.  Finit gives it at
   boot, and now also `--remove`, so `r`, `R`, and `D` entries take effect
   at boot and no longer need a separate call
+- tmpfiles: the `x` and `X` entries now keep paths from being cleaned by
+  `tmpfiles --clean`, before they were read and ignored
 - tmpfiles: add the `a`, `a+`, `A`, and `A+` entries for POSIX ACLs, used
   by for example the tpm2-tss package.  Finit sets them itself, no need
   for libacl or `setfacl`
