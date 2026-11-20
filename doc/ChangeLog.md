@@ -301,6 +301,8 @@ All relevant changes are documented in this file.
 - Fix `tmpfiles --clean` for an `e` entry with a glob in the path, like
   `e /var/cache/* - - - 10d`, nothing was cleaned.  The age of a `C`
   entry is now used as well
+- Fix mode of a new file from a tmpfiles `f` entry without a mode, it is
+  now 0644 as in tmpfiles.d(5), before it followed the umask
 - Fix tmpfiles `w` entries with a glob that matches several paths, all
   but the first got the argument only up to its first backslash escape
 - Fix age `0` in a tmpfiles entry, it was read as no age.  As in

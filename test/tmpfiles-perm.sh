@@ -115,3 +115,8 @@ run "/libexec/finit/tmpfiles --create $CONF"
 assert "v" "$(texec stat -c '%F %a %U:%G' $DIR/v)" = "directory 750 bin:sys"
 assert "q" "$(texec stat -c '%F %a %U:%G' $DIR/q)" = "directory 700 sys:bin"
 assert "Q" "$(texec stat -c '%F %a %U:%G' $DIR/Q)" = "directory 755 root:root"
+
+sep
+say 'A new file without a mode is 0644, whatever the umask'
+run "echo 'f $DIR/default' > $CONF; umask 077; /libexec/finit/tmpfiles --create $CONF"
+assert "Default mode" "$(texec stat -c '%a' $DIR/default)" = "644"

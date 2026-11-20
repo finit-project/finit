@@ -1653,6 +1653,8 @@ static void tmpfiles(char *line)
 
 			write_arg(fp, arg);
 
+			if (strc && !perm.mode)
+				perm.mode = 0644;
 			if (perm_set(fd, &perm, strc))
 				warn("Failed setting mode/owner on %s", path);
 
