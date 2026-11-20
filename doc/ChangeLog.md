@@ -240,6 +240,9 @@ All relevant changes are documented in this file.
   `mksubsysd()` creates, are now set through an open fd and only when they
   differ, so an immutable directory like `/var/empty` no longer warns on every
   boot.  By Sam Brkopac
+- Fix owner of existing directories and files in tmpfiles, an entry with no
+  user or group, or `-`, reset them to `root`.  As in tmpfiles.d(5), the
+  owner and the group are now each left alone unless the entry gives them
 - Fix a lost reload for a service paused mid-reload by a condition in
   flux.  A second reload arriving meanwhile re-parsed the unchanged .conf
   and cleared the pending mark, so the service resumed without ever being

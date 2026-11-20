@@ -651,7 +651,7 @@ static void service_mkdirs(svc_t *svc, uid_t uid, gid_t gid)
 
 	for (i = 0; i < NELEMS(svcdirs); i++) {
 		uid_t u = svcdirs[i].chown ? uid : (uid_t)-1;
-		gid_t g = svcdirs[i].chown ? gid : 0;
+		gid_t g = svcdirs[i].chown ? gid : (gid_t)-1;
 		struct stat st;
 		char *ptr;
 

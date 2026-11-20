@@ -377,7 +377,8 @@ int rmrf(const char *path)
 
 /*
  * Set mode and owner on an open fd, only what differs is touched, the
- * file may be immutable.  mode 0 skips the chmod, uid -1 the chown.
+ * file may be immutable.  mode 0 skips the chmod, uid and gid -1 keep
+ * the owner and the group.
  */
 int fdperm(int fd, mode_t mode, uid_t uid, gid_t gid)
 {
@@ -387,7 +388,8 @@ int fdperm(int fd, mode_t mode, uid_t uid, gid_t gid)
 	rc = fstat(fd, &st);
 	if (!rc && mode && (st.st_mode & 07777) != mode)
 		rc = fchmod(fd, mode);
-	if (!rc && uid != (uid_t)-1 && (st.st_uid != uid || st.st_gid != gid))
+	if (!rc && ((uid != (uid_t)-1 && st.st_uid != uid) ||
+		    (gid != (gid_t)-1 && st.st_gid != gid)))
 		rc = fchown(fd, uid, gid);
 
 	return rc;
@@ -413,8 +415,8 @@ int dirperm(const char *path, mode_t mode, uid_t uid, gid_t gid)
 }
 
 /*
- * Like mksubsys() but with the ids already resolved, uid -1 skips the
- * chown.  Parents are created 0755, only the leaf gets @mode.
+ * Like mksubsys() but with the ids already resolved, -1 keeps the id
+ * the directory has.  Parents are created 0755, only the leaf gets @mode.
  */
 int mksubsysd(const char *dir, mode_t mode, uid_t uid, gid_t gid)
 {
@@ -438,12 +440,14 @@ int mksubsys(const char *dir, mode_t mode, char *user, char *group)
 
 	uid = getuser(user, NULL);
 	gid = getgroup(group);
-	if (gid < 0)
-		gid = 0;
-	if (uid < 0)
+	if (uid < 0) {
 		warnx("Cannot find user %s, %s is owned by root", user, dir);
+		gid = -1;
+	} else if (gid < 0) {
+		gid = 0;
+	}
 
-	return mksubsysd(dir, mode, uid < 0 ? (uid_t)-1 : (uid_t)uid, (gid_t)gid);
+	return mksubsysd(dir, mode, (uid_t)uid, (gid_t)gid);
 }
 
 /*

@@ -1,6 +1,6 @@
 #!/bin/sh
-# Verify that tmpfiles leaves the mode of an existing directory alone
-# when the entry does not give one, issue #523
+# Verify that tmpfiles leaves the mode and owner of an existing
+# directory alone when the entry does not give them, issue #523
 set -eu
 
 TEST_DIR=$(dirname "$0")
@@ -30,10 +30,12 @@ say 'A new directory gets the default mode and owner'
 assert_perm "d $DIR" 755 root:root
 
 sep
-say 'An existing directory keeps its mode when the entry gives none'
-run "chmod 1777 $DIR"
-assert_perm "d $DIR"                 1777 root:root
-assert_perm "d $DIR - - -"           1777 root:root
-assert_perm "d $DIR 0750"            750  root:root
-assert_perm "e $DIR"                 750  root:root
+say 'An existing directory keeps what the entry does not give'
+run "chmod 1777 $DIR; chown daemon:daemon $DIR"
+assert_perm "d $DIR"                 1777 daemon:daemon
+assert_perm "d $DIR - - -"           1777 daemon:daemon
+assert_perm "d $DIR 0750"            750  daemon:daemon
+assert_perm "d $DIR - bin"           750  bin:daemon
+assert_perm "d $DIR - - sys"         750  bin:sys
+assert_perm "e $DIR"                 750  bin:sys
 assert_perm "d $DIR 1777 root root"  1777 root:root
