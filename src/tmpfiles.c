@@ -831,7 +831,7 @@ static void tmpfiles(char *line)
 					break;
 				clean_age = max_age;
 				clean_now = time(NULL);
-				nftw(path, do_clean, 20, FTW_DEPTH | FTW_PHYS);
+				nftw(path, do_clean, 20, FTW_DEPTH | FTW_PHYS | FTW_MOUNT);
 				break;
 			case 'x':
 			case 'X':

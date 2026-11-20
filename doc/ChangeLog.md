@@ -259,6 +259,8 @@ All relevant changes are documented in this file.
 - Fix tmpfiles giving up at the first entry it does not support, an unknown
   type or a `%` specifier in the path.  No entry after it was run, in that
   file or in the files after it.  Such an entry is now skipped with a warning
+- Fix `tmpfiles --clean` cleaning other file systems mounted below the
+  directory of an entry, it now stays on the file system of the directory
 - Fix a lost reload for a service paused mid-reload by a condition in
   flux.  A second reload arriving meanwhile re-parsed the unchanged .conf
   and cleared the pending mark, so the service resumed without ever being

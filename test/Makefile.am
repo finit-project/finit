@@ -85,6 +85,7 @@ EXTRA_DIST		+= tmpfiles-acl.sh
 EXTRA_DIST		+= tmpfiles-arg.sh
 EXTRA_DIST		+= tmpfiles-perm.sh
 EXTRA_DIST		+= tmpfiles-boot.sh
+EXTRA_DIST		+= tmpfiles-clean.sh
 EXTRA_DIST		+= tmpfiles-order.sh
 EXTRA_DIST		+= tmpfiles-unsupported.sh
 EXTRA_DIST		+= unexpected-restart.sh
@@ -168,6 +169,7 @@ TESTS			+= tmpfiles-acl.sh
 TESTS			+= tmpfiles-arg.sh
 TESTS			+= tmpfiles-perm.sh
 TESTS			+= tmpfiles-boot.sh
+TESTS			+= tmpfiles-clean.sh
 TESTS			+= tmpfiles-order.sh
 TESTS			+= tmpfiles-unsupported.sh
 endif
