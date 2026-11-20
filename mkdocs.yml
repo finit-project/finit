@@ -11,6 +11,7 @@ extra_css:
 
 exclude_docs: |
   TODO.md
+  tmpfiles-todo.md
   ChangeLog.md
   README.md
 

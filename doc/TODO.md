@@ -34,6 +34,13 @@ Some of these are also registered in the issue tracker on GitHub.
   that functionality is not yet released.
 
 
+tmpfiles
+--------
+
+What is missing compared to tmpfiles.d(5) is listed, ranked, in
+[tmpfiles-todo.md](tmpfiles-todo.md).
+
+
 Initctl
 -------
 
