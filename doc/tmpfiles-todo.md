@@ -13,9 +13,10 @@ files or common packages already rely on, last what few will miss.
 
 * `C+`, which is read as `C`
 * `z` and `Z` only set the SELinux label when `restorecon` is installed
-* Modifiers `=` (remove what is of another type), `~` (base64
-  argument), and `^` (credential as argument).  `-` (do not fail) has
-  nothing to do, tmpfiles never exits with an error for an entry
+* Modifiers `=` (remove what is of another type) and `~` (base64
+  argument).  `-` (do not fail) has nothing to do, tmpfiles never exits
+  with an error for an entry, and an entry with `^` (credential as
+  argument) is skipped, Finit has no credentials
 * Quoted paths, a path with a space in it cannot be written
 
 
@@ -38,4 +39,7 @@ Missing options: `--root`, `--replace`, `--purge`, `--graceful`, and
   by that age, the age is not read
 * The `%T` and `%V` specifiers are always `/tmp` and `/var/tmp`, they
   do not look at `$TMPDIR`
+* A `w` entry truncates the file, systemd writes over the start of
+  what is there.  It only matters for a regular file, not in `/proc`
+  or `/sys`
 * `mksubsys()` in `src/util.c` is unused

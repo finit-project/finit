@@ -1381,6 +1381,8 @@ static void tmpfiles(char *line)
 			boot = 1;
 		else if (*mod == '?' && type[0] == 'L')
 			type[0] = 'l';	/* What Finit has had as l */
+		else if (*mod == '^')
+			return;		/* Argument is a credential, there are none */
 	}
 	if (boot && !boot_flag)
 		return;

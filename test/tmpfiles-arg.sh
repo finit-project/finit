@@ -21,6 +21,7 @@ d  $DIR         -     -  -   -    -
 L  $DIR/aligned -     -  -   -    	/dev/null
 f  $DIR/dash    -     -  -   -    -
 f  $DIR/text    -     -  -   -    two words
+f^ $DIR/cred    -     -  -   -    some.credential
 CONF
 run "/libexec/finit/tmpfiles --create $CONF"
 
@@ -30,6 +31,9 @@ assert "File content" "$(texec cat $DIR/text)"         = "two words"
 
 say 'A lone - is no argument'
 assert "Empty file"   "$(texec stat -c %s $DIR/dash)"  = "0"
+
+say 'An entry that takes its argument from a credential is skipped'
+assert "No file"      "$(texec sh -c "ls $DIR | grep -c cred")" = "0"
 
 sep
 say 'L? only makes the link when what it points to is there'
