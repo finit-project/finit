@@ -17,8 +17,9 @@ All relevant changes are documented in this file.
   at boot and no longer need a separate call
 - tmpfiles: add the `%` specifiers of tmpfiles.d(5) for the path, and for
   the argument of `C`, `f`, `F`, `L`, and `w` entries: `%b`, `%m`, `%H`,
-  `%l`, `%v`, the directories `%t`, `%T`, `%V`, `%S`, `%C`, `%L`, `%h`,
-  and the user ones `%u`, `%U`, `%g`, `%G`.  Before, an entry with a `%`
+  `%l`, `%v`, `%a`, the directories `%t`, `%T`, `%V`, `%S`, `%C`, `%L`,
+  `%h`, the user ones `%u`, `%U`, `%g`, `%G`, and from os-release `%o`,
+  `%w`, `%W`, `%B`, `%M`, and `%A`.  Before, an entry with a `%`
   in the path was skipped.  **Note:** a literal `%` in such an argument,
   e.g. in a `w` entry for `core_pattern`, must now be written `%%`
 - tmpfiles: the age of an entry can now have several units, as in

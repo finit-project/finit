@@ -36,7 +36,7 @@ sulogin_SOURCES      = sulogin.c
 sulogin_CFLAGS       = -W -Wall -Wextra -std=gnu99
 sulogin_LDADD        = -lcrypt
 
-tmpfiles_SOURCES     = tmpfiles.c util.c util.h log.h
+tmpfiles_SOURCES     = tmpfiles.c helpers.h util.c util.h log.h
 tmpfiles_CFLAGS      = -W -Wall -Wextra -std=gnu99
 tmpfiles_CFLAGS     += $(lite_CFLAGS) $(uev_CFLAGS)
 tmpfiles_LDADD       = $(lite_LIBS) $(uev_LIBS)
