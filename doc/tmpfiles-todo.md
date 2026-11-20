@@ -22,10 +22,8 @@ files or common packages already rely on, last what few will miss.
 2. Command line
 ---------------
 
-Missing options: `--prefix`, `--root`, `--replace`, `--dry-run`,
-`--purge`, `--graceful`, and `--cat-config`.  Of these `--prefix`
-is the useful one, for packages that run `tmpfiles --create` on only
-their own paths.
+Missing options: `--root`, `--replace`, `--dry-run`, `--purge`,
+`--graceful`, and `--cat-config`.
 
 
 3. Smaller things

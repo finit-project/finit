@@ -22,6 +22,9 @@ All relevant changes are documented in this file.
   `%w`, `%W`, `%B`, `%M`, and `%A`.  Before, an entry with a `%`
   in the path was skipped.  **Note:** a literal `%` in such an argument,
   e.g. in a `w` entry for `core_pattern`, must now be written `%%`
+- tmpfiles: add `--prefix=PATH`, to only run the entries for paths below
+  it.  `--prefix` and `--exclude-prefix` match whole path components,
+  `--exclude-prefix=/dev` no longer skips `/devices`
 - tmpfiles: the age of an entry can now have several units, as in
   `1d12h`, also `ms`, `us`, and `min`.  New are the `~` prefix, to keep
   what is right in the directory, and a choice of the timestamps to go

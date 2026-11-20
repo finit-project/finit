@@ -30,3 +30,13 @@ assert "File content" "$(texec cat $DIR/text)"         = "two words"
 
 say 'A lone - is no argument'
 assert "Empty file"   "$(texec stat -c %s $DIR/dash)"  = "0"
+
+sep
+say 'With --prefix only the entries below it are run'
+run "cat > $CONF" <<CONF
+f $DIR/in/file
+f $DIR/out/file
+f $DIR/input
+CONF
+run "/libexec/finit/tmpfiles --create --prefix=$DIR/in $CONF"
+assert "Only below the prefix" "$(texec sh -c "ls -d $DIR/in* $DIR/out* 2>/dev/null" | tr '\n' ' ')" = "$DIR/in "
