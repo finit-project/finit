@@ -50,3 +50,13 @@ f $DIR/input
 CONF
 run "/libexec/finit/tmpfiles --create --prefix=$DIR/in $CONF"
 assert "Only below the prefix" "$(texec sh -c "ls -d $DIR/in* $DIR/out* 2>/dev/null" | tr '\n' ' ')" = "$DIR/in "
+
+sep
+say 'w writes all of its argument to every path a glob matches'
+run "touch $DIR/w1 $DIR/w2"
+run "cat > $CONF" <<'CONF'
+w /tmp/arg/w? - - - - one\ntwo
+CONF
+run "/libexec/finit/tmpfiles --create $CONF"
+assert "First match"  "$(texec cat $DIR/w1 | tr '\n' ' ')" = "one two"
+assert "Second match" "$(texec cat $DIR/w2 | tr '\n' ' ')" = "one two"

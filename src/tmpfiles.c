@@ -252,7 +252,7 @@ static void write_arg(FILE *fp, char *arg)
 	while (*arg && (p = strchr(arg, '\\'))) {
 		fwrite(arg, sizeof(char), p - arg, fp);
 
-		*p++ = 0;
+		p++;
 		switch (*p) {
 		case '\\':
 			fputc('\\', fp);

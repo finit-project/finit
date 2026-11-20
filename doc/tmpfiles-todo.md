@@ -39,9 +39,6 @@ Missing options: `--root`, `--replace`, `--dry-run`, `--purge`,
   that mode and owner could not be set
 * An `x` or `X` entry with an age should have what it names cleaned
   by that age, the age is not read
-* A `w` entry with a glob that matches several paths writes its
-  argument only up to the first backslash for all but the first,
-  `write_arg()` cuts the argument up as it goes
 * The `%T` and `%V` specifiers are always `/tmp` and `/var/tmp`, they
   do not look at `$TMPDIR`
 * `mksubsys()` in `src/util.c` is unused
