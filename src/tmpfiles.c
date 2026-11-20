@@ -270,7 +270,7 @@ static void write_arg(FILE *fp, char *arg)
 
 /**
  * Parse age string and return age in seconds.
- * Returns 0 on invalid/empty age ("-" or NULL).
+ * Returns -1 on invalid/empty age ("-" or NULL).
  * Examples: "10d" = 864000, "1w" = 604800, "2h" = 7200
  */
 static time_t parse_age(const char *age)
@@ -278,13 +278,13 @@ static time_t parse_age(const char *age)
 	time_t val;
 	char *end;
 
-	if (!age || !strcmp(age, "-") || !strcmp(age, "0"))
-		return 0;
+	if (!age || !strcmp(age, "-"))
+		return -1;
 
 	errno = 0;
 	val = strtoul(age, &end, 10);
 	if (errno || end == age)
-		return 0;
+		return -1;
 
 	switch (*end) {
 	case 'w':
@@ -303,7 +303,7 @@ static time_t parse_age(const char *age)
 	case '\0':
 		break;
 	default:
-		return 0;	/* unknown suffix */
+		return -1;	/* unknown suffix */
 	}
 
 	return val;
@@ -414,15 +414,18 @@ static int do_clean(const char *fpath, const struct stat *sb, int tflag, struct 
 	 * - Files: keep if ANY of atime, ctime, mtime is recent
 	 * - Directories: keep if ANY of atime, mtime is recent (ctime
 	 *   excluded because cleanup itself updates directory ctime)
+	 * - Age 0 removes everything, whatever the timestamps
 	 */
-	if (clean_now - sb->st_mtime < clean_age)
-		return 0;	/* mtime is too new, keep it */
+	if (clean_age) {
+		if (clean_now - sb->st_mtime < clean_age)
+			return 0;	/* mtime is too new, keep it */
 
-	if (clean_now - sb->st_atime < clean_age)
-		return 0;	/* atime is too new, keep it */
+		if (clean_now - sb->st_atime < clean_age)
+			return 0;	/* atime is too new, keep it */
 
-	if (!is_dir && clean_now - sb->st_ctime < clean_age)
-		return 0;	/* ctime is too new, keep it (files only) */
+		if (!is_dir && clean_now - sb->st_ctime < clean_age)
+			return 0;	/* ctime is too new, keep it (files only) */
+	}
 
 	if (kept(fpath))
 		return 0;
@@ -874,7 +877,7 @@ static void tmpfiles(char *line)
 		time_t max_age = parse_age(age);
 
 		/* Only process if age is specified */
-		if (max_age > 0) {
+		if (max_age >= 0) {
 			switch (type[0]) {
 			case 'd':
 			case 'D':

@@ -53,3 +53,14 @@ CONF
 assert_left $DIR/keep     "all dir "
 assert_left $DIR/keep/all "file "
 assert_left $DIR/keep/dir ""
+
+sep
+say 'Age 0 removes everything, no age nothing'
+run "mkdir -p $DIR/zero $DIR/none; touch $DIR/zero/file $DIR/none/file"
+clean <<CONF
+d $DIR/zero - - - 0
+d $DIR/none - - - -
+d $DIR/none
+CONF
+assert_left $DIR/zero ""
+assert_left $DIR/none "file "

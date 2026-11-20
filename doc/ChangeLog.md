@@ -263,6 +263,9 @@ All relevant changes are documented in this file.
   file or in the files after it.  Such an entry is now skipped with a warning
 - Fix `tmpfiles --clean` cleaning other file systems mounted below the
   directory of an entry, it now stays on the file system of the directory
+- Fix age `0` in a tmpfiles entry, it was read as no age.  As in
+  tmpfiles.d(5), `tmpfiles --clean` now empties the directory of such an
+  entry
 - Fix a lost reload for a service paused mid-reload by a condition in
   flux.  A second reload arriving meanwhile re-parsed the unchanged .conf
   and cleared the pending mark, so the service resumed without ever being
