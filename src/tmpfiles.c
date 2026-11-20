@@ -1198,11 +1198,15 @@ static void tmpfiles(char *line)
 	}
 
 	/* age-based cleanup logic */
-	if (clean_flag && strchr("dDe", type[0]) && !parse_age(age, &clean_age)) {
+	if (clean_flag && strchr("CdDe", type[0]) && !parse_age(age, &clean_age)) {
 		clean_now = time(NULL);
 
-		/* Nothing is older than the epoch */
-		if (clean_age.sec <= clean_now)
+		/* Only e takes a glob, and nothing is older than the epoch */
+		if (clean_age.sec > clean_now)
+			;
+		else if (type[0] == 'e')
+			glob_do(path, clean_dir);
+		else
 			clean_dir(path);
 	}
 

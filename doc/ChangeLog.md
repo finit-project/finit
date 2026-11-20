@@ -288,6 +288,9 @@ All relevant changes are documented in this file.
   `C`, `z`, and `Z` entries
 - Fix tmpfiles `b` and `c` entries for a device with major or minor 0,
   like `5:0` for `/dev/tty`, they were skipped as invalid
+- Fix `tmpfiles --clean` for an `e` entry with a glob in the path, like
+  `e /var/cache/* - - - 10d`, nothing was cleaned.  The age of a `C`
+  entry is now used as well
 - Fix age `0` in a tmpfiles entry, it was read as no age.  As in
   tmpfiles.d(5), `tmpfiles --clean` now empties the directory of such an
   entry
