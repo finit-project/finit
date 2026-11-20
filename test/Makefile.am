@@ -83,6 +83,7 @@ EXTRA_DIST		+= signal-service.sh
 EXTRA_DIST		+= testserv.sh
 EXTRA_DIST		+= tmpfiles-acl.sh
 EXTRA_DIST		+= tmpfiles-arg.sh
+EXTRA_DIST		+= tmpfiles-attr.sh
 EXTRA_DIST		+= tmpfiles-perm.sh
 EXTRA_DIST		+= tmpfiles-boot.sh
 EXTRA_DIST		+= tmpfiles-clean.sh
@@ -168,6 +169,7 @@ if TESTSERV
 TESTS			+= testserv.sh
 TESTS			+= tmpfiles-acl.sh
 TESTS			+= tmpfiles-arg.sh
+TESTS			+= tmpfiles-attr.sh
 TESTS			+= tmpfiles-perm.sh
 TESTS			+= tmpfiles-boot.sh
 TESTS			+= tmpfiles-clean.sh
