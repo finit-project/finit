@@ -28,7 +28,7 @@ Features
   * [Conditions](conditions.md) for network/process/custom dependencies
   * [Readiness notification](config/service-sync.md); PID files (native) for synchronizing system
     startup, support for systemd [sd_notify()][], or [s6 style][] too
-  * Limited support for [tmpfiles.d(5)][] (no attributes, subvolumes, or specifiers)
+  * Limited support for [tmpfiles.d(5)][] (no attributes or subvolumes)
   * [Pre/Post script actions](config/service-wrappers.md)
   * Rudimentary [templating support](config/templating.md)
   * [Tooling](initctl.md) to enable/disable services

@@ -87,6 +87,7 @@ EXTRA_DIST		+= tmpfiles-perm.sh
 EXTRA_DIST		+= tmpfiles-boot.sh
 EXTRA_DIST		+= tmpfiles-clean.sh
 EXTRA_DIST		+= tmpfiles-order.sh
+EXTRA_DIST		+= tmpfiles-specifier.sh
 EXTRA_DIST		+= tmpfiles-unsupported.sh
 EXTRA_DIST		+= unexpected-restart.sh
 EXTRA_DIST		+= dbus-auth.sh
@@ -171,6 +172,7 @@ TESTS			+= tmpfiles-perm.sh
 TESTS			+= tmpfiles-boot.sh
 TESTS			+= tmpfiles-clean.sh
 TESTS			+= tmpfiles-order.sh
+TESTS			+= tmpfiles-specifier.sh
 TESTS			+= tmpfiles-unsupported.sh
 endif
 TESTS			+= unexpected-restart.sh

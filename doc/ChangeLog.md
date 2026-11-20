@@ -15,6 +15,12 @@ All relevant changes are documented in this file.
   skipped unless the new `--boot` option is given.  Finit gives it at
   boot, and now also `--remove`, so `r`, `R`, and `D` entries take effect
   at boot and no longer need a separate call
+- tmpfiles: add the `%` specifiers of tmpfiles.d(5) for the path, and for
+  the argument of `C`, `f`, `F`, `L`, and `w` entries: `%b`, `%m`, `%H`,
+  `%l`, `%v`, the directories `%t`, `%T`, `%V`, `%S`, `%C`, `%L`, `%h`,
+  and the user ones `%u`, `%U`, `%g`, `%G`.  Before, an entry with a `%`
+  in the path was skipped.  **Note:** a literal `%` in such an argument,
+  e.g. in a `w` entry for `core_pattern`, must now be written `%%`
 - tmpfiles: the `v`, `q`, and `Q` entries now make a plain directory, like
   `d`.  Finit has no support for btrfs subvolumes, and before the entries
   were skipped as unsupported
