@@ -243,6 +243,9 @@ All relevant changes are documented in this file.
 - Fix owner of existing directories and files in tmpfiles, an entry with no
   user or group, or `-`, reset them to `root`.  As in tmpfiles.d(5), the
   owner and the group are now each left alone unless the entry gives them
+- Fix the argument of a tmpfiles entry written in aligned columns, the space
+  after the age field ended up in the argument, e.g. in the target of an `L`
+  link.  A lone `-` is now read as no argument
 - Fix a lost reload for a service paused mid-reload by a condition in
   flux.  A second reload arriving meanwhile re-parsed the unchanged .conf
   and cleared the pending mark, so the service resumed without ever being

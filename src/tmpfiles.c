@@ -430,6 +430,11 @@ static void tmpfiles(char *line)
 
 	age = strtok(NULL, "\t ");
 	arg = strtok(NULL, "\n");
+	if (arg) {
+		arg += strspn(arg, "\t ");
+		if (!arg[0] || !strcmp(arg, "-"))
+			arg = NULL;
+	}
 
 	strc = stat(path, &st);
 
