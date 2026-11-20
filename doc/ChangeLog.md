@@ -15,6 +15,9 @@ All relevant changes are documented in this file.
   skipped unless the new `--boot` option is given.  Finit gives it at
   boot, and now also `--remove`, so `r`, `R`, and `D` entries take effect
   at boot and no longer need a separate call
+- tmpfiles: add the `:` prefix for mode, user, and group, to set them only
+  on a path the entry creates, and the `~` prefix for the mode, to drop
+  read, write, or execute where the existing path has it for no one
 - tmpfiles: the `x` and `X` entries now keep paths from being cleaned by
   `tmpfiles --clean`, before they were read and ignored
 - tmpfiles: add the `a`, `a+`, `A`, and `A+` entries for POSIX ACLs, used

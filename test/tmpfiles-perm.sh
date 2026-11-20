@@ -50,3 +50,16 @@ CONF
 run "/libexec/finit/tmpfiles --create $CONF"
 assert "Only the entry with a known user is created" "$(texec ls $DIR)" = "group"
 assert "With its mode and user" "$(texec stat -c '%a %U:%G' $DIR/group)" = "750 bin:root"
+
+sep
+say 'With : mode and owner are only for a path the entry creates'
+run "rm -rf $DIR; mkdir $DIR; chmod 1777 $DIR"
+assert_perm "d $DIR :0700 :bin :bin"  1777 root:root
+run "rmdir $DIR"
+assert_perm "d $DIR :0700 :bin :bin"  700  bin:bin
+
+sep
+say 'With ~ the mode loses what no one has on the path'
+run "chmod 500 $DIR"
+assert_perm "e $DIR ~0777"            555  bin:bin
+assert_perm "e $DIR :~0700 :sys"      555  bin:bin
