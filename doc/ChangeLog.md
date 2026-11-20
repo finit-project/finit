@@ -272,6 +272,8 @@ All relevant changes are documented in this file.
 - Fix mode and owner of tmpfiles entries that ignored them: an `f` entry for
   a file that exists, the owner of `p`, `b`, and `c` entries, and both for
   `C`, `z`, and `Z` entries
+- Fix tmpfiles `b` and `c` entries for a device with major or minor 0,
+  like `5:0` for `/dev/tty`, they were skipped as invalid
 - Fix age `0` in a tmpfiles entry, it was read as no age.  As in
   tmpfiles.d(5), `tmpfiles --clean` now empties the directory of such an
   entry

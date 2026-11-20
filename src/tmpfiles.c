@@ -133,11 +133,10 @@ static int parse_mm(char *arg, int *major, int *minor)
 		goto inval;
 
 	*ptr++ = 0;
-	*major = atoi(arg);
-	*minor = atoi(ptr);
-
-	if (!*major || !*minor)
-		return -1;
+	*major = atonum(arg);
+	*minor = atonum(ptr);
+	if (*major < 0 || *minor < 0)
+		goto inval;
 
 	return 0;
 }
