@@ -67,6 +67,11 @@ All relevant changes are documented in this file.
 - tmpfiles: add `--purge` and the `$` modifier, as in systemd-tmpfiles.
   `tmpfiles --purge FILE` removes what the entries of `FILE` that are
   marked with a `$`, as in `d$`, make.  For when a package is removed
+- tmpfiles: add `--root=DIR`, to run on the system below `DIR`: its
+  tmpfiles.d files, its `/etc/passwd` and `/etc/group`, and its paths.
+  For a root file system that is being put together.  Finit's tmpfiles
+  does this with chroot(2), so unlike systemd-tmpfiles it must be run
+  as root
 - tmpfiles: add `--prefix=PATH`, to only run the entries for paths below
   it.  `--prefix` and `--exclude-prefix` match whole path components,
   `--exclude-prefix=/dev` no longer skips `/devices`
