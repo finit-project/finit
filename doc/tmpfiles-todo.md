@@ -17,4 +17,4 @@ files or common packages already rely on, last what few will miss.
 2. Command line
 ---------------
 
-Missing options: `--root`, `--replace`, and `--purge`.
+Missing options: `--root` and `--purge`.

@@ -61,6 +61,9 @@ All relevant changes are documented in this file.
   `tmpfiles --dry-run` tells which entries are skipped
 - tmpfiles: a file named `-` on the command line is read from standard
   input
+- tmpfiles: add `--replace=PATH`, to read all files with the ones on the
+  command line in place of the file `PATH`, as in systemd-tmpfiles.  For
+  a package script that runs before the package's own file is installed
 - tmpfiles: add `--prefix=PATH`, to only run the entries for paths below
   it.  `--prefix` and `--exclude-prefix` match whole path components,
   `--exclude-prefix=/dev` no longer skips `/devices`

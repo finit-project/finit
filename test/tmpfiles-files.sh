@@ -6,13 +6,14 @@ set -eu
 TEST_DIR=$(dirname "$0")
 
 DIR=/tmp/files
+CONF=/tmp/files.conf
 LIB=/usr/lib/tmpfiles.d
 ETC=/etc/tmpfiles.d
 
 test_teardown()
 {
     say "Running test teardown."
-    run "rm -rf $DIR $LIB/[0-9]0-test.conf $ETC/[0-9]0-test.conf"
+    run "rm -rf $DIR $CONF $LIB/[0-9]0-test.conf $ETC/[0-9]0-test.conf"
 }
 
 # shellcheck source=/dev/null
@@ -31,6 +32,7 @@ f  $DIR/first - - - - one
 CONF
 run "cat > $ETC/20-test.conf" <<CONF
 f  $DIR/first - - - - two
+f  $DIR/second - - - - two
 w+ $DIR/first - - - - +three
 w+ $DIR/first - - - - +four
 CONF
@@ -45,6 +47,21 @@ say 'Files are read by name, and the first entry for a path counts'
 assert "First by file name"   "$(texec cat $DIR/first)" = "one+three+four"
 assert "Told about in a dry run" \
        "$(texec sh -c "/libexec/finit/tmpfiles -n --create --prefix=$DIR 2>&1 | grep -c 'already has an entry'")" = "1"
+
+sep
+say 'With --replace a file on the command line is read as if it was the one named'
+run "cat > $CONF" <<CONF
+f $DIR/replace - - - - new
+f $DIR/first   - - - - new
+f $DIR/second  - - - - new
+CONF
+run "rm -rf $DIR; /libexec/finit/tmpfiles --create --prefix=$DIR --replace=$LIB/15-test.conf $CONF"
+assert "Read"                 "$(texec cat $DIR/replace)" = "new"
+assert "After the files before its name" "$(texec cat $DIR/first)"  = "one+three+four"
+assert "Before the ones after it"        "$(texec cat $DIR/second)" = "new"
+assert "With the other files" "$(texec cat $DIR/same)"    = "etc"
+run "rm -rf $DIR; /libexec/finit/tmpfiles --create --prefix=$DIR --replace=$LIB/50-test.conf $CONF"
+assert "Not when /etc has that name" "$(texec sh -c "ls $DIR | grep -c replace")" = "0"
 
 sep
 say 'A file named - is read from standard input'
