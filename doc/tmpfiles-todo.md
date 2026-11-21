@@ -13,10 +13,10 @@ files or common packages already rely on, last what few will miss.
 
 * `C+`, which is read as `C`
 * `z` and `Z` only set the SELinux label when `restorecon` is installed
-* Modifiers `=` (remove what is of another type) and `~` (base64
-  argument).  `-` (do not fail) has nothing to do, tmpfiles never exits
-  with an error for an entry, and an entry with `^` (credential as
-  argument) is skipped, Finit has no credentials
+* Modifier `=` (remove what is of another type).  `-` (do not fail) has
+  nothing to do, tmpfiles never exits with an error for an entry, and
+  an entry with `^` (credential as argument) is skipped, Finit has no
+  credentials
 
 
 2. Command line

@@ -102,3 +102,18 @@ assert "Single quotes"   "$(texec cat "$DIR/single quote")" = "single"
 assert "Quotes in path"  "$(texec cat "$DIR/middle space")" = "middle"
 assert "Escapes in path" "$(texec cat "$DIR/escA ped")"     = '"kept as is"'
 assert "Skipped with a quote left open" "$(texec sh -c "ls $DIR | grep -c open")" = "0"
+
+sep
+say 'With ~ the argument is Base64'
+run "printf abcdef > $DIR/w1"
+run "cat > $CONF" <<'CONF'
+f~ /tmp/arg/b64    - - - - aGVsbG8gJXQK
+f~ /tmp/arg/b64pad - - - - aGk=
+f~ /tmp/arg/b64bad - - - - a!!!
+w~ /tmp/arg/w1     - - - - WFk=
+CONF
+run "/libexec/finit/tmpfiles --create $CONF"
+assert "Decoded, no specifiers" "$(texec cat $DIR/b64)"    = "hello %t"
+assert "Padded"                 "$(texec cat $DIR/b64pad)" = "hi"
+assert "Written with w"         "$(texec cat $DIR/w1)"     = "XYcdef"
+assert "Skipped when not Base64" "$(texec sh -c "ls $DIR | grep -c b64bad")" = "0"
