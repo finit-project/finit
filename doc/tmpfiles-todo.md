@@ -22,8 +22,7 @@ files or common packages already rely on, last what few will miss.
 2. Command line
 ---------------
 
-Missing options: `--root`, `--replace`, `--purge`, `--graceful`, and
-`--cat-config`.
+Missing options: `--root`, `--replace`, `--purge`, and `--graceful`.
 
 
 3. Smaller things

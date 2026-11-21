@@ -117,3 +117,7 @@ assert "Decoded, no specifiers" "$(texec cat $DIR/b64)"    = "hello %t"
 assert "Padded"                 "$(texec cat $DIR/b64pad)" = "hi"
 assert "Written with w"         "$(texec cat $DIR/w1)"     = "XYcdef"
 assert "Skipped when not Base64" "$(texec sh -c "ls $DIR | grep -c b64bad")" = "0"
+
+sep
+say '--cat-config shows the files that would be read'
+assert "Files with their name" "$(texec /libexec/finit/tmpfiles --cat-config $CONF | head -2 | tr '\n' ' ')" = "# $CONF f~ /tmp/arg/b64    - - - - aGVsbG8gJXQK "
