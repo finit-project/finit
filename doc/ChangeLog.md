@@ -64,6 +64,9 @@ All relevant changes are documented in this file.
 - tmpfiles: add `--replace=PATH`, to read all files with the ones on the
   command line in place of the file `PATH`, as in systemd-tmpfiles.  For
   a package script that runs before the package's own file is installed
+- tmpfiles: add `--purge` and the `$` modifier, as in systemd-tmpfiles.
+  `tmpfiles --purge FILE` removes what the entries of `FILE` that are
+  marked with a `$`, as in `d$`, make.  For when a package is removed
 - tmpfiles: add `--prefix=PATH`, to only run the entries for paths below
   it.  `--prefix` and `--exclude-prefix` match whole path components,
   `--exclude-prefix=/dev` no longer skips `/devices`
