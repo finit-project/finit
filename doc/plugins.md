@@ -27,14 +27,21 @@ For your convenience a set of *optional* plugins are available:
   runs `tmpfiles --create --remove --boot`, so entries marked boot-only
   with a `!` are run here and at no other time.
 
-  By default, `/lib/finit/tmpfiles.d` carries all the default .conf
-  files distributed with Finit.  It is read first but can be overridden
-  by any of the standard tmpfiles.d directories, e.g. `/etc/tmpfiles.d`.
+  The .conf files distributed with Finit are in `/lib/finit/tmpfiles.d`
+  and `/usr/lib/tmpfiles.d`.  A file of the same name in `/run/tmpfiles.d`
+  or `/etc/tmpfiles.d` is read in its place.  The files that remain are
+  read in the order of their names, whatever directory they are in, and
+  when two entries make the same path, the first one counts.  So to
+  change an entry, copy its file to `/etc/tmpfiles.d` and edit it there,
+  or put the entry in a file with a name that sorts before it.
 
   To see what the files on a system amount to, without anything being
   done, add `--dry-run`:
 
         /libexec/finit/tmpfiles --dry-run --create --remove --boot
+
+  It also tells which entries are skipped because a path already has
+  one.
 
   The age of an entry, e.g. `10d` below, is used only by `tmpfiles
   --clean`, which Finit never runs on its own:

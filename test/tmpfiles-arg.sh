@@ -71,9 +71,10 @@ run "printf abcdef > $DIR/w1"
 run "cat > $CONF" <<'CONF'
 w  /tmp/arg/w1 - - - - XY
 w+ /tmp/arg/w1 - - - - Z
+w+ /tmp/arg/w1 - - - - Z
 CONF
 run "/libexec/finit/tmpfiles --create $CONF"
-assert "Written in place" "$(texec cat $DIR/w1)" = "XYcdefZ"
+assert "Written in place, added to by each w+" "$(texec cat $DIR/w1)" = "XYcdefZZ"
 
 sep
 say 'Escapes, and a # that is not at the start of the line'

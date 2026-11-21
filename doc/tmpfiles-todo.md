@@ -18,15 +18,3 @@ files or common packages already rely on, last what few will miss.
 ---------------
 
 Missing options: `--root`, `--replace`, and `--purge`.
-
-
-3. Smaller things
-------------------
-
-* Files are processed one directory at a time.  tmpfiles.d(5) sorts
-  all of them by name, whatever directory they are in, so `00-x.conf`
-  in `/etc` should run before `50-y.conf` in `/usr/lib`.  Sorting is
-  not enough: with two entries for the same path systemd goes by the
-  first and Finit runs both, so the last one wins.  Today that is the
-  one in `/etc`, which is what an admin expects.  Sorted by name it
-  would be the one in `/usr/lib`.  Both changes have to go in together

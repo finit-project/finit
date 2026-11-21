@@ -52,6 +52,13 @@ All relevant changes are documented in this file.
   tmpfiles.d(5), a path is created after the paths above it, and removed
   after those below it, wherever in the files the entries are.  Entries
   that take a glob, like `w` and `z`, are run after the others
+- tmpfiles: the files are now read in the order of their names, whatever
+  directory they are in, and the first entry that makes a path is the one
+  that counts, as in tmpfiles.d(5).  Before, they were read one directory
+  at a time and every entry for a path was run, so the last one won.  To
+  change an entry from a file in `/usr/lib/tmpfiles.d`, use a file of the
+  same name in `/etc/tmpfiles.d`, or one with a name that sorts before it.
+  `tmpfiles --dry-run` tells which entries are skipped
 - tmpfiles: add `--prefix=PATH`, to only run the entries for paths below
   it.  `--prefix` and `--exclude-prefix` match whole path components,
   `--exclude-prefix=/dev` no longer skips `/devices`
