@@ -43,6 +43,8 @@ All relevant changes are documented in this file.
 - tmpfiles: an `x` or `X` entry with an age now has what it keeps cleaned
   by that age, as in `x /tmp/build 30d` below a `/tmp` cleaned after ten
   days.  Before the age was not read
+- tmpfiles: add the `C+` entry, which also copies to a directory that has
+  something in it.  What is missing is added, nothing is overwritten
 - tmpfiles: add `--prefix=PATH`, to only run the entries for paths below
   it.  `--prefix` and `--exclude-prefix` match whole path components,
   `--exclude-prefix=/dev` no longer skips `/devices`

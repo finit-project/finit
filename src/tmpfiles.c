@@ -1917,7 +1917,7 @@ static void tmpfiles(char *line)
 			if (lstat(arg, &ast))
 				break;
 
-			rc = copy_tree(arg, &ast, path, 0);
+			rc = copy_tree(arg, &ast, path, plus);
 			if (!rc && !lstat(path, &st) && !S_ISLNK(st.st_mode) && !((st.st_mode ^ ast.st_mode) & S_IFMT) &&
 			    perm_path(path, &perm, strc, O_PATH))
 				warn("Failed setting mode/owner on %s", path);

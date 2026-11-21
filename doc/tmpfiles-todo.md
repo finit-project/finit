@@ -11,7 +11,6 @@ files or common packages already rely on, last what few will miss.
 1. Remaining types and modifiers
 --------------------------------
 
-* `C+`, which is read as `C`
 * `z` and `Z` only set the SELinux label when `restorecon` is installed
 * Modifier `=` (remove what is of another type).  `-` (do not fail) has
   nothing to do, tmpfiles never exits with an error for an entry, and
