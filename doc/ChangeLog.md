@@ -321,6 +321,9 @@ All relevant changes are documented in this file.
   line were dropped as a comment.  As in tmpfiles.d(5), only a line that
   starts with `#` is a comment.  **Note:** a comment at the end of an
   entry is now read as its argument
+- Fix tmpfiles `w` entries for a regular file, the file was truncated.
+  As in tmpfiles.d(5), the argument is now written over the start of what
+  the file holds
 - Fix logins refused after boot on a system with systemd's tmpfiles.d
   files installed.  They create `/run/nologin` at boot, and on systemd it
   is removed by systemd-user-sessions.  Finit now removes it when leaving

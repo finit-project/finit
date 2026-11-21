@@ -66,6 +66,16 @@ assert "First match"  "$(texec cat $DIR/w1 | tr '\n' ' ')" = "one two"
 assert "Second match" "$(texec cat $DIR/w2 | tr '\n' ' ')" = "one two"
 
 sep
+say 'w writes over the start of what is there, w+ adds to the end'
+run "printf abcdef > $DIR/w1"
+run "cat > $CONF" <<'CONF'
+w  /tmp/arg/w1 - - - - XY
+w+ /tmp/arg/w1 - - - - Z
+CONF
+run "/libexec/finit/tmpfiles --create $CONF"
+assert "Written in place" "$(texec cat $DIR/w1)" = "XYcdefZ"
+
+sep
 say 'Escapes, and a # that is not at the start of the line'
 run "cat > $CONF" <<'CONF'
 # A comment

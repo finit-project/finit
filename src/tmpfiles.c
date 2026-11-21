@@ -1760,11 +1760,20 @@ static void tmpfiles(char *line)
 				break;
 
 			for (size_t i = 0; i < gl.gl_pathc; i++) {
-				fp = fopen(gl.gl_pathv[i], plus ? "a" : "w");
-				if (fp) {
-					write_arg(fp, arg);
-					rc = fclose(fp);
+				int fd;
+
+				/* Not truncated, as in tmpfiles.d(5) */
+				fd = open(gl.gl_pathv[i], O_WRONLY | O_NOCTTY | O_CLOEXEC | (plus ? O_APPEND : 0));
+				if (fd < 0)
+					continue;
+
+				fp = fdopen(fd, plus ? "a" : "w");
+				if (!fp) {
+					close(fd);
+					continue;
 				}
+				write_arg(fp, arg);
+				rc = fclose(fp);
 			}
 			globfree(&gl);
 			break;

@@ -39,7 +39,4 @@ Missing options: `--root`, `--replace`, `--purge`, `--graceful`, and
   by that age, the age is not read
 * The `%T` and `%V` specifiers are always `/tmp` and `/var/tmp`, they
   do not look at `$TMPDIR`
-* A `w` entry truncates the file, systemd writes over the start of
-  what is there.  It only matters for a regular file, not in `/proc`
-  or `/sys`
 * `mksubsys()` in `src/util.c` is unused
