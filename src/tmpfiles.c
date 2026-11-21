@@ -2001,6 +2001,10 @@ static int parse(char *line)
 			return -1;
 		}
 	}
+	if (e.type[0] == 'C' && e.arg && e.arg[0] != '/') {
+		warnx("Path to copy from is not absolute, skipping %s", e.path);
+		return -1;
+	}
 
 	if (e.path == pathbuf)
 		e.path = xpath = strdup(pathbuf);

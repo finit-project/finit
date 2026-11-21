@@ -375,6 +375,9 @@ All relevant changes are documented in this file.
 - Fix tmpfiles entries with a relative path, they were run on whatever
   directory `tmpfiles` was started in.  As in tmpfiles.d(5), such an
   entry is now skipped with a warning
+- Fix tmpfiles `C` entries with a relative path to copy from, it was
+  taken from whatever directory `tmpfiles` was started in.  As in
+  tmpfiles.d(5), such an entry is now skipped with a warning
 - Fix logins refused after boot on a system with systemd's tmpfiles.d
   files installed.  They create `/run/nologin` at boot, and on systemd it
   is removed by systemd-user-sessions.  Finit now removes it when leaving

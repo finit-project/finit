@@ -34,6 +34,7 @@ z /var/lib/root-test/other   0644
 L /link                      -    -   -   - /var/lib/root-test
 f /link/through              0640
 C /etc/issue
+C /etc/outside               -    -   -   - ../../../etc/passwd
 d /skipped                   0700 daemon
 CONF
 run "echo 'd /from/cmdline 0711' > $CONF"
@@ -55,6 +56,7 @@ say 'So are the paths, also what a link points to'
 assert_stat /var/lib/root-test/other   "644 0 0"
 assert_stat /var/lib/root-test/through "640 0 0"
 assert "Copied from its factory" "$(texec cat $ROOT/etc/issue)" = "factory"
+assert "No copy from outside it" "$(texec sh -c "ls $ROOT/etc | grep -c outside")" = "0"
 assert "Nothing outside it" "$(texec sh -c "ls /var/lib | grep -c root-test")" = "0"
 
 sep
