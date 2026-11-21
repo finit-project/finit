@@ -121,3 +121,8 @@ assert "Skipped when not Base64" "$(texec sh -c "ls $DIR | grep -c b64bad")" = "
 sep
 say '--cat-config shows the files that would be read'
 assert "Files with their name" "$(texec /libexec/finit/tmpfiles --cat-config $CONF | head -2 | tr '\n' ' ')" = "# $CONF f~ /tmp/arg/b64    - - - - aGVsbG8gJXQK "
+
+sep
+say '--graceful is taken, and changes nothing'
+run "rm $DIR/b64; /libexec/finit/tmpfiles --create --graceful $CONF"
+assert "Runs with --graceful" "$(texec cat $DIR/b64)" = "hello %t"

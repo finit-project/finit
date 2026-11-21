@@ -36,6 +36,8 @@ All relevant changes are documented in this file.
   `f~`, where the argument is Base64, for a file with binary content
 - tmpfiles: add `--cat-config`, to show the files that would be read,
   each below a line with its name
+- tmpfiles: add `--graceful`, for scripts that give it.  It changes
+  nothing, an unknown user or group is never an error in Finit
 - tmpfiles: add `--prefix=PATH`, to only run the entries for paths below
   it.  `--prefix` and `--exclude-prefix` match whole path components,
   `--exclude-prefix=/dev` no longer skips `/devices`
