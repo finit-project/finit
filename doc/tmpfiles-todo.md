@@ -30,5 +30,3 @@ Missing options: `--root`, `--replace`, and `--purge`.
   first and Finit runs both, so the last one wins.  Today that is the
   one in `/etc`, which is what an admin expects.  Sorted by name it
   would be the one in `/usr/lib`.  Both changes have to go in together
-* A relative path is taken as it is, tmpfiles.d(5) only has absolute
-  ones

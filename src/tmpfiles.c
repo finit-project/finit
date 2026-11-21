@@ -1628,7 +1628,7 @@ static void replace_kind(const char *path, mode_t fmt)
 	struct stat st;
 
 	/* Nothing is removed by a path that may lead somewhere else */
-	if (path[0] != '/' || strstr(path, "/./") || strstr(path, "/../"))
+	if (strstr(path, "/./") || strstr(path, "/../"))
 		return;
 
 	for (size_t len = strlen(copy); len > 1 && copy[len - 1] == '/'; len--)
@@ -1783,6 +1783,11 @@ static void tmpfiles(char *line)
 			return;
 		}
 		path = ptr;
+	}
+	if (path[0] != '/') {
+		if (!quiet)
+			warnx("Path is not absolute, skipping %s", path);
+		return;
 	}
 	if (excluded(path))
 		return;
