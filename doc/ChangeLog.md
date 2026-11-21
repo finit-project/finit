@@ -45,6 +45,9 @@ All relevant changes are documented in this file.
   days.  Before the age was not read
 - tmpfiles: add the `C+` entry, which also copies to a directory that has
   something in it.  What is missing is added, nothing is overwritten
+- tmpfiles: add the `=` modifier, as in `d=`, to first remove what is in
+  place of the path when it is of another kind than the entry makes, also
+  what is in place of a directory above it
 - tmpfiles: add `--prefix=PATH`, to only run the entries for paths below
   it.  `--prefix` and `--exclude-prefix` match whole path components,
   `--exclude-prefix=/dev` no longer skips `/devices`

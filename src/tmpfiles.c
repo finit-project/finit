@@ -1583,6 +1583,44 @@ static char *expand(const char *str, char *buf, size_t len)
 }
 
 /*
+ * For the = modifier: remove @path when it is of another kind than
+ * @fmt, and what is in place of a directory above it.  A link to a
+ * directory is fine there, when it is root's.
+ */
+static void replace_kind(const char *path, mode_t fmt)
+{
+	char *copy = strdupa(path);
+	struct stat st;
+
+	/* Nothing is removed by a path that may lead somewhere else */
+	if (path[0] != '/' || strstr(path, "/./") || strstr(path, "/../"))
+		return;
+
+	for (size_t len = strlen(copy); len > 1 && copy[len - 1] == '/'; len--)
+		copy[len - 1] = 0;
+	if (!copy[1] || fnmatch("*/.", copy, 0) == 0 || fnmatch("*/..", copy, 0) == 0)
+		return;
+
+	for (char *ptr = strchr(&copy[1], '/'); ptr; ptr = strchr(&ptr[1], '/')) {
+		*ptr = 0;
+		if (!lstat(copy, &st) && !S_ISDIR(st.st_mode)) {
+			if (!fisdir(copy))
+				erase(copy);
+			else if (st.st_uid != 0)
+				return;		/* Link to a directory, and not root's */
+		}
+		*ptr = '/';
+	}
+
+	if (lstat(copy, &st) || (st.st_mode & S_IFMT) == fmt)
+		return;
+	if (S_ISDIR(st.st_mode))
+		rmrf(copy);
+	else
+		erase(copy);
+}
+
+/*
  * Next field of @line, NULL when there are no more, a quote is left
  * open, or the field is empty or has a NUL.  Quotes and backslash
  * escapes are resolved in place, so a path can have a space.
@@ -1667,6 +1705,7 @@ static void tmpfiles(char *line)
 	int strc, rc = 0;
 	struct perm perm = { 0 };
 	int plus = 0, boot = 0, b64 = 0;
+	mode_t kind = 0;
 	ssize_t arglen = -1;
 	FILE *fp = NULL;
 	char buf[1024], pathbuf[PATH_MAX], argbuf[1024];
@@ -1683,6 +1722,8 @@ static void tmpfiles(char *line)
 			boot = 1;
 		else if (*mod == '~')
 			b64 = 1;
+		else if (*mod == '=')
+			kind = 1;
 		else if (*mod == '?' && type[0] == 'L')
 			type[0] = 'l';	/* What Finit has had as l */
 		else if (*mod == '^')
@@ -1795,6 +1836,22 @@ static void tmpfiles(char *line)
 		if (create_flag && !strchr("rRxX", type[0]))
 			printf("create %s %s%s%s\n", type, path, arg && !b64 ? " " : "", arg && !b64 ? arg : "");
 		return;
+	}
+
+	if (kind && create_flag) {
+		switch (type[0]) {
+		case 'b': kind = S_IFBLK; break;
+		case 'c': kind = S_IFCHR; break;
+		case 'd':
+		case 'D': kind = S_IFDIR; break;
+		case 'f':
+		case 'F': kind = S_IFREG; break;
+		case 'L': kind = S_IFLNK; break;
+		case 'p': kind = S_IFIFO; break;
+		default:  kind = 0;       break;
+		}
+		if (kind)
+			replace_kind(path, kind);
 	}
 
 	strc = stat(path, &st);
