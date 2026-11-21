@@ -327,11 +327,16 @@ static char sm_rl2ch(int lvl)
  */
 static void nologin(void)
 {
+	/* From systemd's tmpfiles.d, where systemd-user-sessions removes it */
+	if (prevlevel == INIT_LEVEL)
+		erase("/run/nologin");
+
 	if (runlevel == 1 || IS_RESERVED_RUNLEVEL(runlevel))
 		touch(FINIT_NOLOGIN_PATH);
 
 	if (prevlevel == 1 || IS_RESERVED_RUNLEVEL(prevlevel))
 		erase(FINIT_NOLOGIN_PATH);
+
 }
 
 void sm_init(void)

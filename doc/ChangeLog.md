@@ -315,6 +315,10 @@ All relevant changes are documented in this file.
 - Fix age `0` in a tmpfiles entry, it was read as no age.  As in
   tmpfiles.d(5), `tmpfiles --clean` now empties the directory of such an
   entry
+- Fix logins refused after boot on a system with systemd's tmpfiles.d
+  files installed.  They create `/run/nologin` at boot, and on systemd it
+  is removed by systemd-user-sessions.  Finit now removes it when leaving
+  runlevel S, like it already does with `/etc/nologin`
 - Fix a lost reload for a service paused mid-reload by a condition in
   flux.  A second reload arriving meanwhile re-parsed the unchanged .conf
   and cleared the pending mark, so the service resumed without ever being
