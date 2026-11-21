@@ -40,6 +40,9 @@ All relevant changes are documented in this file.
   nothing, an unknown user or group is never an error in Finit
 - tmpfiles: the `%T` and `%V` specifiers now follow `$TMPDIR`, `$TEMP`,
   or `$TMP`, when set to a directory
+- tmpfiles: an `x` or `X` entry with an age now has what it keeps cleaned
+  by that age, as in `x /tmp/build 30d` below a `/tmp` cleaned after ten
+  days.  Before the age was not read
 - tmpfiles: add `--prefix=PATH`, to only run the entries for paths below
   it.  `--prefix` and `--exclude-prefix` match whole path components,
   `--exclude-prefix=/dev` no longer skips `/devices`

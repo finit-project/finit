@@ -102,3 +102,16 @@ CONF
 run "chmod 600 $DIR/by-all/file $DIR/by-m/file; /libexec/finit/tmpfiles --clean $CONF"
 assert_left $DIR/by-all "file "
 assert_left $DIR/by-m   ""
+
+sep
+say 'An x entry with an age of its own has what it keeps cleaned by that age'
+run "mkdir -p $DIR/own/keep $DIR/own/long; touch $DIR/own/file $DIR/own/keep/file $DIR/own/long/file"
+sleep 2
+clean <<CONF
+d $DIR/own      - - - 1s
+x $DIR/own/keep - - - 1h
+x $DIR/own/lon* - - - 1s
+CONF
+assert_left $DIR/own      "keep long "
+assert_left $DIR/own/keep "file "
+assert_left $DIR/own/long ""

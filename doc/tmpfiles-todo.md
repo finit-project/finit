@@ -33,6 +33,4 @@ Missing options: `--root`, `--replace`, and `--purge`.
   in `/etc` should run before `50-y.conf` in `/usr/lib`
 * `a` and `A` handle an ACL of at most 32 entries, a path with more is
   left as it is, with a warning
-* An `x` or `X` entry with an age should have what it names cleaned
-  by that age, the age is not read
 * `mksubsys()` in `src/util.c` is unused
