@@ -34,4 +34,3 @@ Missing options: `--root`, `--replace`, and `--purge`.
   ones
 * `a` and `A` handle an ACL of at most 32 entries, a path with more is
   left as it is, with a warning
-* `mksubsys()` in `src/util.c` is unused

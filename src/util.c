@@ -415,8 +415,8 @@ int dirperm(const char *path, mode_t mode, uid_t uid, gid_t gid)
 }
 
 /*
- * Like mksubsys() but with the ids already resolved, -1 keeps the id
- * the directory has.  Parents are created 0755, only the leaf gets @mode.
+ * Create @dir with @mode and owner, -1 keeps the id the directory has.
+ * Parents are created 0755, only the leaf gets @mode.
  */
 int mksubsysd(const char *dir, mode_t mode, uid_t uid, gid_t gid)
 {
@@ -432,22 +432,6 @@ int mksubsysd(const char *dir, mode_t mode, uid_t uid, gid_t gid)
 	umask(omask);
 
 	return rc;
-}
-
-int mksubsys(const char *dir, mode_t mode, char *user, char *group)
-{
-	int uid, gid;
-
-	uid = getuser(user, NULL);
-	gid = getgroup(group);
-	if (uid < 0) {
-		warnx("Cannot find user %s, %s is owned by root", user, dir);
-		gid = -1;
-	} else if (gid < 0) {
-		gid = 0;
-	}
-
-	return mksubsysd(dir, mode, (uid_t)uid, (gid_t)gid);
 }
 
 /*
