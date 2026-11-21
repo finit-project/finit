@@ -50,3 +50,13 @@ assert "Skipped: a lone % and an unknown specifier" "$(texec sh -c "ls $DIR | gr
 assert "OS ID and version" "$(texec ls $DIR/os-finit-test-1.2)"           = "$DIR/os-finit-test-1.2"
 assert "Architecture"      "$(texec sh -c "ls $DIR | grep -c '^arch-.'")" = "1"
 assert "Empty when not in os-release" "$(texec ls $DIR/variant-)" = "$DIR/variant-"
+
+sep
+say "%T and %V follow \$TMPDIR when it is a directory"
+run "cat > $CONF" <<CONF
+f $DIR/tmpdir - - - - %T %V
+CONF
+run "TMPDIR=$DIR /libexec/finit/tmpfiles --create $CONF"
+assert "From the environment" "$(texec cat $DIR/tmpdir)" = "$DIR $DIR"
+run "rm $DIR/tmpdir; TMPDIR=/no/such/dir /libexec/finit/tmpfiles --create $CONF"
+assert "Not a directory"      "$(texec cat $DIR/tmpdir)" = "/tmp /var/tmp"

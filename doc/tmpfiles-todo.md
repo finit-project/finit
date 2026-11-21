@@ -35,6 +35,4 @@ Missing options: `--root`, `--replace`, and `--purge`.
   left as it is, with a warning
 * An `x` or `X` entry with an age should have what it names cleaned
   by that age, the age is not read
-* The `%T` and `%V` specifiers are always `/tmp` and `/var/tmp`, they
-  do not look at `$TMPDIR`
 * `mksubsys()` in `src/util.c` is unused

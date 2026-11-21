@@ -38,6 +38,8 @@ All relevant changes are documented in this file.
   each below a line with its name
 - tmpfiles: add `--graceful`, for scripts that give it.  It changes
   nothing, an unknown user or group is never an error in Finit
+- tmpfiles: the `%T` and `%V` specifiers now follow `$TMPDIR`, `$TEMP`,
+  or `$TMP`, when set to a directory
 - tmpfiles: add `--prefix=PATH`, to only run the entries for paths below
   it.  `--prefix` and `--exclude-prefix` match whole path components,
   `--exclude-prefix=/dev` no longer skips `/devices`
