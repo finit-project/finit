@@ -1374,7 +1374,7 @@ static void tmpfiles(char *line)
 	glob_t gl;
 
 	type = strtok(line, "\t ");
-	if (!type)
+	if (!type || type[0] == '#')
 		return;
 
 	for (char *mod = &type[1]; *mod; mod++) {
@@ -1821,9 +1821,11 @@ static void process_file(const char *fn)
 	}
 
 	while (!feof(fp)) {
+		/* No comment character, a # is only a comment at the start of a line */
+		const char delim[3] = { '\\', '\\', 0 };
 		char *line;
 
-		line = fparseln(fp, NULL, NULL, NULL, FPARSELN_UNESCCOMM);
+		line = fparseln(fp, NULL, NULL, delim, 0);
 		if (!line)
 			continue;
 

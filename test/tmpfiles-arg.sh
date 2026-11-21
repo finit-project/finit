@@ -66,9 +66,13 @@ assert "First match"  "$(texec cat $DIR/w1 | tr '\n' ' ')" = "one two"
 assert "Second match" "$(texec cat $DIR/w2 | tr '\n' ' ')" = "one two"
 
 sep
-say 'Escapes in the argument'
+say 'Escapes, and a # that is not at the start of the line'
 run "cat > $CONF" <<'CONF'
+# A comment
+  # and one more
 f /tmp/arg/hex  - - - - \x39\x41\x4a\x6b
+f /tmp/arg/hash - - - - a#b c
 CONF
 run "/libexec/finit/tmpfiles --create $CONF"
 assert "All hex digits"     "$(texec cat $DIR/hex)"  = "9AJk"
+assert "No comment in line" "$(texec cat $DIR/hash)" = "a#b c"
