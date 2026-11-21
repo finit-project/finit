@@ -48,6 +48,10 @@ All relevant changes are documented in this file.
 - tmpfiles: add the `=` modifier, as in `d=`, to first remove what is in
   place of the path when it is of another kind than the entry makes, also
   what is in place of a directory above it
+- tmpfiles: every entry is now read before the first one is run.  As in
+  tmpfiles.d(5), a path is created after the paths above it, and removed
+  after those below it, wherever in the files the entries are.  Entries
+  that take a glob, like `w` and `z`, are run after the others
 - tmpfiles: add `--prefix=PATH`, to only run the entries for paths below
   it.  `--prefix` and `--exclude-prefix` match whole path components,
   `--exclude-prefix=/dev` no longer skips `/devices`
