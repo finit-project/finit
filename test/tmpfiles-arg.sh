@@ -64,3 +64,11 @@ CONF
 run "/libexec/finit/tmpfiles --create $CONF"
 assert "First match"  "$(texec cat $DIR/w1 | tr '\n' ' ')" = "one two"
 assert "Second match" "$(texec cat $DIR/w2 | tr '\n' ' ')" = "one two"
+
+sep
+say 'Escapes in the argument'
+run "cat > $CONF" <<'CONF'
+f /tmp/arg/hex  - - - - \x39\x41\x4a\x6b
+CONF
+run "/libexec/finit/tmpfiles --create $CONF"
+assert "All hex digits"     "$(texec cat $DIR/hex)"  = "9AJk"

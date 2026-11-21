@@ -315,6 +315,8 @@ All relevant changes are documented in this file.
 - Fix age `0` in a tmpfiles entry, it was read as no age.  As in
   tmpfiles.d(5), `tmpfiles --clean` now empties the directory of such an
   entry
+- Fix `\x` escapes with the digits 8 or 9 in the argument of a tmpfiles
+  entry, `\x39` was written as the byte 3 and a `9`
 - Fix logins refused after boot on a system with systemd's tmpfiles.d
   files installed.  They create `/run/nologin` at boot, and on systemd it
   is removed by systemd-user-sessions.  Finit now removes it when leaving
