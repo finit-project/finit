@@ -17,7 +17,6 @@ files or common packages already rely on, last what few will miss.
   argument).  `-` (do not fail) has nothing to do, tmpfiles never exits
   with an error for an entry, and an entry with `^` (credential as
   argument) is skipped, Finit has no credentials
-* Quoted paths, a path with a space in it cannot be written
 
 
 2. Command line

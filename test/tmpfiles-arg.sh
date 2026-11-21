@@ -86,3 +86,19 @@ CONF
 run "/libexec/finit/tmpfiles --create $CONF"
 assert "All hex digits"     "$(texec cat $DIR/hex)"  = "9AJk"
 assert "No comment in line" "$(texec cat $DIR/hash)" = "a#b c"
+
+sep
+say 'A path can be quoted, and have escapes'
+run "cat > $CONF" <<'CONF'
+f "/tmp/arg/with space"    - - - - double
+f '/tmp/arg/single quote'  - - - - single
+f /tmp/arg/mid"dle sp"ace  - - - - middle
+f /tmp/arg/esc\x41\sped    - - - - "kept as is"
+f "/tmp/arg/open           - - - - quote
+CONF
+run "/libexec/finit/tmpfiles --create $CONF"
+assert "Double quotes"   "$(texec cat "$DIR/with space")"   = "double"
+assert "Single quotes"   "$(texec cat "$DIR/single quote")" = "single"
+assert "Quotes in path"  "$(texec cat "$DIR/middle space")" = "middle"
+assert "Escapes in path" "$(texec cat "$DIR/escA ped")"     = '"kept as is"'
+assert "Skipped with a quote left open" "$(texec sh -c "ls $DIR | grep -c open")" = "0"

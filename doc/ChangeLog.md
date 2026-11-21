@@ -30,6 +30,8 @@ All relevant changes are documented in this file.
   chattr(1), `H` also on everything below the path
 - tmpfiles: add the `L?` entry, a link that is only made when what it
   points to exists, the same as Finit's own `l` entry
+- tmpfiles: the path of an entry can now be quoted and have backslash
+  escapes, for a path with a space in it: `d "/srv/my files"`
 - tmpfiles: add `--prefix=PATH`, to only run the entries for paths below
   it.  `--prefix` and `--exclude-prefix` match whole path components,
   `--exclude-prefix=/dev` no longer skips `/devices`
