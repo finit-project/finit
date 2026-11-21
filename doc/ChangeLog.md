@@ -337,6 +337,12 @@ All relevant changes are documented in this file.
 - Fix tmpfiles `w` entries for a regular file, the file was truncated.
   As in tmpfiles.d(5), the argument is now written over the start of what
   the file holds
+- Fix tmpfiles `C` entries.  A directory was not copied to a path that
+  did not exist, or to an empty directory, and was copied over a
+  directory that had files in it, at every boot, as with the `/etc/pam.d`
+  entry in Finit's own `etc.conf`.  A file was copied over an existing
+  one.  As in tmpfiles.d(5), nothing that exists is now overwritten, and
+  links are copied as links
 - Fix logins refused after boot on a system with systemd's tmpfiles.d
   files installed.  They create `/run/nologin` at boot, and on systemd it
   is removed by systemd-user-sessions.  Finit now removes it when leaving
