@@ -64,6 +64,18 @@ CONF
 assert_mode $DIR/file 640
 
 sep
+say 'An ACL can have many entries'
+run "touch $DIR/many; chmod 600 $DIR/many"
+tmpfiles <<CONF
+a  $DIR/many - - - - $(seq -s, -f 'u:%g:r' 2000 2039)
+CONF
+assert_mode $DIR/many 640
+tmpfiles <<CONF
+a+ $DIR/many - - - - u:2040:-w-
+CONF
+assert_mode $DIR/many 660
+
+sep
 say 'A is recursive, and X is x only for a directory or an executable'
 run "mkdir -p $DIR/tree/sub; touch $DIR/tree/sub/file $DIR/tree/sub/prog"
 run "chmod 700 $DIR/tree $DIR/tree/sub $DIR/tree/sub/prog; chmod 600 $DIR/tree/sub/file"

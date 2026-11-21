@@ -32,5 +32,3 @@ Missing options: `--root`, `--replace`, and `--purge`.
   would be the one in `/usr/lib`.  Both changes have to go in together
 * A relative path is taken as it is, tmpfiles.d(5) only has absolute
   ones
-* `a` and `A` handle an ACL of at most 32 entries, a path with more is
-  left as it is, with a warning
