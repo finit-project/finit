@@ -45,3 +45,8 @@ say 'Files are read by name, and the first entry for a path counts'
 assert "First by file name"   "$(texec cat $DIR/first)" = "one+three+four"
 assert "Told about in a dry run" \
        "$(texec sh -c "/libexec/finit/tmpfiles -n --create --prefix=$DIR 2>&1 | grep -c 'already has an entry'")" = "1"
+
+sep
+say 'A file named - is read from standard input'
+run "echo 'f $DIR/stdin' | /libexec/finit/tmpfiles --create -"
+assert "Entry on stdin" "$(texec sh -c "ls $DIR | grep -c stdin")" = "1"

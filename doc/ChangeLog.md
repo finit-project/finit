@@ -59,6 +59,8 @@ All relevant changes are documented in this file.
   change an entry from a file in `/usr/lib/tmpfiles.d`, use a file of the
   same name in `/etc/tmpfiles.d`, or one with a name that sorts before it.
   `tmpfiles --dry-run` tells which entries are skipped
+- tmpfiles: a file named `-` on the command line is read from standard
+  input
 - tmpfiles: add `--prefix=PATH`, to only run the entries for paths below
   it.  `--prefix` and `--exclude-prefix` match whole path components,
   `--exclude-prefix=/dev` no longer skips `/devices`
