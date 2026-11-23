@@ -382,6 +382,10 @@ All relevant changes are documented in this file.
   files installed.  They create `/run/nologin` at boot, and on systemd it
   is removed by systemd-user-sessions.  Finit now removes it when leaving
   runlevel S, like it already does with `/etc/nologin`
+- Fix logins allowed in single user mode when booting straight into
+  runlevel 1, and while going from runlevel 1 to halt or reboot.  The
+  `/etc/nologin` file was created for the new runlevel and then removed
+  again for the one being left
 - Fix a lost reload for a service paused mid-reload by a condition in
   flux.  A second reload arriving meanwhile re-parsed the unchanged .conf
   and cleared the pending mark, so the service resumed without ever being
