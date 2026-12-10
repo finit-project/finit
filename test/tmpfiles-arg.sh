@@ -23,7 +23,7 @@ f  $DIR/dash    -     -  -   -    -
 f  $DIR/text    -     -  -   -    two words
 f^ $DIR/cred    -     -  -   -    some.credential
 CONF
-run "/libexec/finit/tmpfiles --create $CONF"
+run "$FINIT_EXECPATH/tmpfiles --create $CONF"
 
 say 'Space between the age and the argument is not part of the argument'
 assert "Link target"  "$(texec readlink $DIR/aligned)" = "/dev/null"
@@ -41,7 +41,7 @@ run "cat > $CONF" <<CONF
 L? $DIR/there   - - - - /etc/passwd
 L? $DIR/missing - - - - /no/such/file
 CONF
-run "/libexec/finit/tmpfiles --create $CONF"
+run "$FINIT_EXECPATH/tmpfiles --create $CONF"
 assert "Link to a path that is there" "$(texec readlink $DIR/there)" = "/etc/passwd"
 assert "No link to a missing path"    "$(texec sh -c "ls $DIR | grep -c missing")" = "0"
 
@@ -52,7 +52,7 @@ f $DIR/in/file
 f $DIR/out/file
 f $DIR/input
 CONF
-run "/libexec/finit/tmpfiles --create --prefix=$DIR/in $CONF"
+run "$FINIT_EXECPATH/tmpfiles --create --prefix=$DIR/in $CONF"
 assert "Only below the prefix" "$(texec sh -c "ls -d $DIR/in* $DIR/out* 2>/dev/null" | tr '\n' ' ')" = "$DIR/in "
 
 sep
@@ -61,7 +61,7 @@ run "touch $DIR/w1 $DIR/w2"
 run "cat > $CONF" <<'CONF'
 w /tmp/arg/w? - - - - one\ntwo
 CONF
-run "/libexec/finit/tmpfiles --create $CONF"
+run "$FINIT_EXECPATH/tmpfiles --create $CONF"
 assert "First match"  "$(texec cat $DIR/w1 | tr '\n' ' ')" = "one two"
 assert "Second match" "$(texec cat $DIR/w2 | tr '\n' ' ')" = "one two"
 
@@ -73,7 +73,7 @@ w  /tmp/arg/w1 - - - - XY
 w+ /tmp/arg/w1 - - - - Z
 w+ /tmp/arg/w1 - - - - Z
 CONF
-run "/libexec/finit/tmpfiles --create $CONF"
+run "$FINIT_EXECPATH/tmpfiles --create $CONF"
 assert "Written in place, added to by each w+" "$(texec cat $DIR/w1)" = "XYcdefZZ"
 
 sep
@@ -84,7 +84,7 @@ run "cat > $CONF" <<'CONF'
 f /tmp/arg/hex  - - - - \x39\x41\x4a\x6b
 f /tmp/arg/hash - - - - a#b c
 CONF
-run "/libexec/finit/tmpfiles --create $CONF"
+run "$FINIT_EXECPATH/tmpfiles --create $CONF"
 assert "All hex digits"     "$(texec cat $DIR/hex)"  = "9AJk"
 assert "No comment in line" "$(texec cat $DIR/hash)" = "a#b c"
 
@@ -98,7 +98,7 @@ f /tmp/arg/esc\x41\sped    - - - - "kept as is"
 f "/tmp/arg/open           - - - - quote
 f tmp/arg/relative         - - - - path
 CONF
-run "cd /; /libexec/finit/tmpfiles --create $CONF"
+run "cd /; $FINIT_EXECPATH/tmpfiles --create $CONF"
 assert "Double quotes"   "$(texec cat "$DIR/with space")"   = "double"
 assert "Single quotes"   "$(texec cat "$DIR/single quote")" = "single"
 assert "Quotes in path"  "$(texec cat "$DIR/middle space")" = "middle"
@@ -115,7 +115,7 @@ f~ /tmp/arg/b64pad - - - - aGk=
 f~ /tmp/arg/b64bad - - - - a!!!
 w~ /tmp/arg/w1     - - - - WFk=
 CONF
-run "/libexec/finit/tmpfiles --create $CONF"
+run "$FINIT_EXECPATH/tmpfiles --create $CONF"
 assert "Decoded, no specifiers" "$(texec cat $DIR/b64)"    = "hello %t"
 assert "Padded"                 "$(texec cat $DIR/b64pad)" = "hi"
 assert "Written with w"         "$(texec cat $DIR/w1)"     = "XYcdef"
@@ -123,9 +123,9 @@ assert "Skipped when not Base64" "$(texec sh -c "ls $DIR | grep -c b64bad")" = "
 
 sep
 say '--cat-config shows the files that would be read'
-assert "Files with their name" "$(texec /libexec/finit/tmpfiles --cat-config $CONF | head -2 | tr '\n' ' ')" = "# $CONF f~ /tmp/arg/b64    - - - - aGVsbG8gJXQK "
+assert "Files with their name" "$(texec "$FINIT_EXECPATH/tmpfiles" --cat-config $CONF | head -2 | tr '\n' ' ')" = "# $CONF f~ /tmp/arg/b64    - - - - aGVsbG8gJXQK "
 
 sep
 say '--graceful is taken, and changes nothing'
-run "rm $DIR/b64; /libexec/finit/tmpfiles --create --graceful $CONF"
+run "rm $DIR/b64; $FINIT_EXECPATH/tmpfiles --create --graceful $CONF"
 assert "Runs with --graceful" "$(texec cat $DIR/b64)" = "hello %t"

@@ -13,7 +13,7 @@ CONF=/tmp/acl.conf
 tmpfiles()
 {
     run "cat > $CONF"
-    run "/libexec/finit/tmpfiles --create $CONF"
+    run "$FINIT_EXECPATH/tmpfiles --create $CONF"
 }
 
 assert_mode()

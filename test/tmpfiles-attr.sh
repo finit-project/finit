@@ -12,7 +12,7 @@ CONF=/tmp/attr.conf
 tmpfiles()
 {
     run "cat > $CONF"
-    run "/libexec/finit/tmpfiles --create $CONF"
+    run "$FINIT_EXECPATH/tmpfiles --create $CONF"
 }
 
 # The sysroot has setfattr but no getfattr, removing one that is not

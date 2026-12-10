@@ -22,7 +22,7 @@ f  $DIR/file - - - - new
 r  $DIR/file
 CONF
 run "mkdir $DIR; echo old > $DIR/file"
-run "/libexec/finit/tmpfiles --create --remove $CONF"
+run "$FINIT_EXECPATH/tmpfiles --create --remove $CONF"
 
 assert "The old file is removed, a new one created" "$(texec cat $DIR/file)" = "new"
 
@@ -33,7 +33,7 @@ f  $DIR/dry  - - - - text
 r  $DIR/file
 d  $DIR/sub  - - - 1d
 CONF
-out=$(texec /libexec/finit/tmpfiles --dry-run --create --remove --clean "$CONF")
+out=$(texec "$FINIT_EXECPATH/tmpfiles" --dry-run --create --remove --clean "$CONF")
 assert "What it would do" "$(echo "$out" | tr '\n' ';')" = "clean d $DIR/sub, older than 1d;remove r $DIR/file;create f $DIR/dry text;create d $DIR/sub;"
 assert "Nothing is done"  "$(texec ls $DIR)" = "file"
 
@@ -45,7 +45,7 @@ d  $DIR/real
 f  $DIR/link/file - - - - text
 L  $DIR/link      - - - - real
 CONF
-run "/libexec/finit/tmpfiles --create $CONF"
+run "$FINIT_EXECPATH/tmpfiles --create $CONF"
 assert "Link before the file below it" "$(texec readlink $DIR/link)" = "real"
 say 'An entry that takes a glob, like w, is run after the others'
 assert "File before it is written to"  "$(texec cat $DIR/real/file)" = "XYxt"

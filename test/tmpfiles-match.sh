@@ -39,7 +39,7 @@ L$1 $DIR/link        - - - - /dev/null
 d$1 $DIR/same
 f$1 $DIR/same/file
 CONF
-    run "/libexec/finit/tmpfiles --create $CONF"
+    run "$FINIT_EXECPATH/tmpfiles --create $CONF"
 }
 
 setup

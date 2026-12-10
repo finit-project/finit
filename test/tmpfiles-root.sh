@@ -42,7 +42,7 @@ run "echo 'd /from/cmdline 0711' > $CONF"
 # The leak check of a sanitizer build needs /proc, the root has none
 tmpfiles()
 {
-    run "ASAN_OPTIONS=detect_leaks=0 /libexec/finit/tmpfiles --create --root=$ROOT $*"
+    run "ASAN_OPTIONS=detect_leaks=0 $FINIT_EXECPATH/tmpfiles --create --root=$ROOT $*"
 }
 tmpfiles
 

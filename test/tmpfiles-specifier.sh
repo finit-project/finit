@@ -36,7 +36,7 @@ f $DIR/end%
 f $DIR/unknown - - - - %!
 f $DIR/arg - - - - %T %V %t %S %C %L %h %u %U %g %G %l
 CONF
-run "/libexec/finit/tmpfiles --create $CONF"
+run "$FINIT_EXECPATH/tmpfiles --create $CONF"
 
 host=$(texec hostname)
 assert "Hostname"       "$(texec ls $DIR/host-"$host")"                    = "$DIR/host-$host"
@@ -56,7 +56,7 @@ say "%T and %V follow \$TMPDIR when it is a directory"
 run "cat > $CONF" <<CONF
 f $DIR/tmpdir - - - - %T %V
 CONF
-run "TMPDIR=$DIR /libexec/finit/tmpfiles --create $CONF"
+run "TMPDIR=$DIR $FINIT_EXECPATH/tmpfiles --create $CONF"
 assert "From the environment" "$(texec cat $DIR/tmpdir)" = "$DIR $DIR"
-run "rm $DIR/tmpdir; TMPDIR=/no/such/dir /libexec/finit/tmpfiles --create $CONF"
+run "rm $DIR/tmpdir; TMPDIR=/no/such/dir $FINIT_EXECPATH/tmpfiles --create $CONF"
 assert "Not a directory"      "$(texec cat $DIR/tmpdir)" = "/tmp /var/tmp"

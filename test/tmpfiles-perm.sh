@@ -12,7 +12,7 @@ CONF=/tmp/perm.conf
 assert_perm()
 {
     run "echo '$1' > $CONF"
-    run "/libexec/finit/tmpfiles --create $CONF"
+    run "$FINIT_EXECPATH/tmpfiles --create $CONF"
     assert "Entry '$1' gives $2 $3" "$(texec stat -c '%a %U:%G' $DIR)" = "$2 $3"
 }
 
@@ -47,7 +47,7 @@ d $DIR/user  0755 nosuchuser
 f $DIR/file  0644 nosuchuser
 d $DIR/group 0750 bin nosuchgroup
 CONF
-run "/libexec/finit/tmpfiles --create $CONF"
+run "$FINIT_EXECPATH/tmpfiles --create $CONF"
 assert "Only the entry with a known user is created" "$(texec ls $DIR)" = "group"
 assert "With its mode and user" "$(texec stat -c '%a %U:%G' $DIR/group)" = "750 bin:root"
 
@@ -67,7 +67,7 @@ assert_perm "e $DIR :~0700 :sys"      555  bin:bin
 sep
 say 'Mode and owner of an f entry are set on an existing file too'
 run "echo keep > $DIR/file; chmod 600 $DIR/file"
-run "echo 'f $DIR/file 0644 bin sys - new' > $CONF; /libexec/finit/tmpfiles --create $CONF"
+run "echo 'f $DIR/file 0644 bin sys - new' > $CONF; $FINIT_EXECPATH/tmpfiles --create $CONF"
 assert "Mode and owner"   "$(texec stat -c '%a %U:%G' $DIR/file)" = "644 bin:sys"
 assert "Content is kept"  "$(texec cat $DIR/file)" = "keep"
 
@@ -80,7 +80,7 @@ C $DIR/copy 0600 bin sys - /etc/group
 z $DIR/file 0600 sys bin
 Z $DIR/tree -    bin sys
 CONF
-run "umask 077; /libexec/finit/tmpfiles --create $CONF"
+run "umask 077; $FINIT_EXECPATH/tmpfiles --create $CONF"
 assert "p" "$(texec stat -c '%a %U:%G' $DIR/fifo)"          = "660 bin:sys"
 assert "C" "$(texec stat -c '%a %U:%G' $DIR/copy)"          = "600 bin:sys"
 assert "z" "$(texec stat -c '%a %U:%G' $DIR/file)"          = "600 sys:bin"
@@ -88,7 +88,7 @@ assert "Z" "$(texec stat -c '%U:%G' $DIR/tree/sub/file)"    = "bin:sys"
 
 sep
 say 'A p entry leaves a path that is not a fifo alone'
-run "echo 'p $DIR/file 0644 root root' > $CONF; /libexec/finit/tmpfiles --create $CONF"
+run "echo 'p $DIR/file 0644 root root' > $CONF; $FINIT_EXECPATH/tmpfiles --create $CONF"
 assert "Not a fifo" "$(texec stat -c '%a %U:%G' $DIR/file)" = "600 sys:bin"
 
 sep
@@ -99,7 +99,7 @@ f $DIR/suid 4755  bin sys
 f $DIR/keep -     sys bin
 f $DIR/none ~0600
 CONF
-run "touch $DIR/keep; chmod 2755 $DIR/keep; /libexec/finit/tmpfiles --create $CONF"
+run "touch $DIR/keep; chmod 2755 $DIR/keep; $FINIT_EXECPATH/tmpfiles --create $CONF"
 assert "Mode given"     "$(texec stat -c '%a %U:%G' $DIR/suid)" = "4755 bin:sys"
 assert "Mode not given" "$(texec stat -c '%a %U:%G' $DIR/keep)" = "2755 sys:bin"
 assert "Masked to 0"    "$(texec stat -c '%a' $DIR/none)"       = "0"
@@ -111,20 +111,20 @@ v $DIR/v 0750 bin sys
 q $DIR/q 0700 sys bin
 Q $DIR/Q
 CONF
-run "/libexec/finit/tmpfiles --create $CONF"
+run "$FINIT_EXECPATH/tmpfiles --create $CONF"
 assert "v" "$(texec stat -c '%F %a %U:%G' $DIR/v)" = "directory 750 bin:sys"
 assert "q" "$(texec stat -c '%F %a %U:%G' $DIR/q)" = "directory 700 sys:bin"
 assert "Q" "$(texec stat -c '%F %a %U:%G' $DIR/Q)" = "directory 755 root:root"
 
 sep
 say 'A new file without a mode is 0644, whatever the umask'
-run "echo 'f $DIR/default' > $CONF; umask 077; /libexec/finit/tmpfiles --create $CONF"
+run "echo 'f $DIR/default' > $CONF; umask 077; $FINIT_EXECPATH/tmpfiles --create $CONF"
 assert "Default mode" "$(texec stat -c '%a' $DIR/default)" = "644"
 
 sep
 say 'A link to a directory is left alone, without complaints'
 run "mkdir $DIR/real; chmod 700 $DIR/real; ln -s real $DIR/link"
 run "printf 'd $DIR/link 0755\ne $DIR/link 0755\n' > $CONF"
-msg=$(texec sh -c "/libexec/finit/tmpfiles --create $CONF 2>&1")
+msg=$(texec sh -c "$FINIT_EXECPATH/tmpfiles --create $CONF 2>&1")
 assert "No warning"            "$msg" = ""
 assert "Directory as it was"   "$(texec stat -c '%a' $DIR/real)" = "700"

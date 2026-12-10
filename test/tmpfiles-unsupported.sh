@@ -25,12 +25,12 @@ f  $DIR/after
 CONF
 
 say 'Create only'
-msg=$(texec sh -c "/libexec/finit/tmpfiles --create $CONF 2>&1")
+msg=$(texec sh -c "$FINIT_EXECPATH/tmpfiles --create $CONF 2>&1")
 assert "The entry after is created" "$(texec ls $DIR)" = "after"
 assert "Each is reported once" "$(echo "$msg" | grep -c skipping)" -eq 2
 
 say 'Remove and create, two passes'
 run "rm $DIR/after"
-msg=$(texec sh -c "/libexec/finit/tmpfiles --create --remove $CONF 2>&1")
+msg=$(texec sh -c "$FINIT_EXECPATH/tmpfiles --create --remove $CONF 2>&1")
 assert "The entry after is created" "$(texec ls $DIR)" = "after"
 assert "Each is reported once" "$(echo "$msg" | grep -c skipping)" -eq 2

@@ -10,7 +10,7 @@ CONF=/tmp/clean.conf
 clean()
 {
     run "cat > $CONF"
-    run "/libexec/finit/tmpfiles --clean $CONF"
+    run "$FINIT_EXECPATH/tmpfiles --clean $CONF"
 }
 
 assert_left()
@@ -99,7 +99,7 @@ d $DIR/by-m   - - - am:1s
 d $DIR/by-all - - - AM:1s
 d $DIR/by-all - - - :1s
 CONF
-run "chmod 600 $DIR/by-all/file $DIR/by-m/file; /libexec/finit/tmpfiles --clean $CONF"
+run "chmod 600 $DIR/by-all/file $DIR/by-m/file; $FINIT_EXECPATH/tmpfiles --clean $CONF"
 assert_left $DIR/by-all "file "
 assert_left $DIR/by-m   ""
 

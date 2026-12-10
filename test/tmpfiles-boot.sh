@@ -10,7 +10,7 @@ CONF=/tmp/boot.conf
 
 tmpfiles()
 {
-    run "/libexec/finit/tmpfiles $* $CONF"
+    run "$FINIT_EXECPATH/tmpfiles $* $CONF"
 }
 
 assert_exists()

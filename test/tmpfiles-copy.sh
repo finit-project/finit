@@ -36,7 +36,7 @@ C  $DIR/one     0600 - - - $SRC/file
 C  $DIR/one-old -    - - - $SRC/file
 C  $DIR/missing -    - - - /no/such/path
 CONF
-run "/libexec/finit/tmpfiles --create $CONF"
+run "$FINIT_EXECPATH/tmpfiles --create $CONF"
 
 say 'C copies a tree, links are not followed'
 assert "File"            "$(content $DIR/tree/file)"           = "new"
