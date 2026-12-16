@@ -43,7 +43,7 @@
 #define UEVENT_TAG_MAX  16
 
 /* Maximum SYMLINK+= and RUN+= entries set by the rules engine */
-#define RULE_SYMLINK_MAX  8
+#define RULE_SYMLINK_MAX  32
 #define RULE_RUN_MAX      8
 
 /* RUN{type} subtypes — also used in struct rule_ctx below */
