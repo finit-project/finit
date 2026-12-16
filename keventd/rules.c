@@ -544,6 +544,56 @@ static void append_str(char *buf, size_t *pos, size_t bufsz, const char *s)
 	}
 }
 
+/* Set while expanding under OPTIONS="string_escape=replace" */
+static int subst_escape;
+
+/* Drop surrounding whitespace and squash inner runs to '_' */
+static void escape_replace(char *s)
+{
+	char *r = s, *w = s;
+	int pending = 0;
+
+	while (isspace((unsigned char)*r))
+		r++;
+
+	for (; *r; r++) {
+		if (isspace((unsigned char)*r) || iscntrl((unsigned char)*r)) {
+			pending = 1;
+			continue;
+		}
+		if (pending) {
+			*w++ = '_';
+			pending = 0;
+		}
+		*w++ = *r;
+	}
+	*w = 0;
+}
+
+/* Sysfs values are often padded, like it is in udev strip them */
+static void append_attr(char *buf, size_t *pos, size_t bufsz, char *s)
+{
+	size_t l = strlen(s);
+
+	while (l && isspace((unsigned char)s[l - 1]))
+		s[--l] = 0;
+	if (subst_escape)
+		escape_replace(s);
+	append_str(buf, pos, bufsz, s);
+}
+
+static void append_env(char *buf, size_t *pos, size_t bufsz, const char *s)
+{
+	char tmp[1024];
+
+	if (s && subst_escape) {
+		snprintf(tmp, sizeof(tmp), "%s", s);
+		escape_replace(tmp);
+		s = tmp;
+	}
+	append_str(buf, pos, bufsz, s);
+}
+
 /*
  * Expand udev-format substitution operators from src into buf.
  * Handles both the %X short form and the $name long form.
@@ -632,7 +682,7 @@ static void subst_value(const char *src, char *buf, size_t bufsz,
 						memcpy(attr, as, al);
 						attr[al] = 0;
 						if (!subst_read_attr(ev, attr, tmp, sizeof(tmp)))
-							append_str(buf, &pos, bufsz, tmp);
+							append_attr(buf, &pos, bufsz, tmp);
 						p = ae + 1;
 					} else {
 						buf[pos++] = '%'; buf[pos] = 0;
@@ -708,7 +758,7 @@ static void subst_value(const char *src, char *buf, size_t bufsz,
 					memcpy(attr, as, al);
 					attr[al] = 0;
 					if (!subst_read_attr(ev, attr, tmp, sizeof(tmp)))
-						append_str(buf, &pos, bufsz, tmp);
+						append_attr(buf, &pos, bufsz, tmp);
 					p = ae + 1;
 				} else {
 					buf[pos++] = '$'; buf[pos] = 0;
@@ -725,7 +775,7 @@ static void subst_value(const char *src, char *buf, size_t bufsz,
 						kl = sizeof(key) - 1;
 					memcpy(key, ks, kl);
 					key[kl] = 0;
-					append_str(buf, &pos, bufsz, uevent_getenv(ev, key));
+					append_env(buf, &pos, bufsz, uevent_getenv(ev, key));
 					p = ke + 1;
 				} else {
 					buf[pos++] = '$'; buf[pos] = 0;
@@ -1412,6 +1462,7 @@ static void exec_import(const struct rule_key *k, struct uevent *ev,
 
 static void exec_rule(const struct rule *r, struct uevent *ev)
 {
+	int esc = 0;
 	int i;
 
 	for (i = 0; i < r->nkeys; i++) {
@@ -1422,7 +1473,9 @@ static void exec_rule(const struct rule *r, struct uevent *ev)
 		if (k->op == OP_MATCH_EQ || k->op == OP_MATCH_NE)
 			continue;
 
+		subst_escape = esc;
 		subst_value(k->value, val, sizeof(val), ev);
+		subst_escape = 0;
 
 		switch (k->cls) {
 		case KEY_MODE:
@@ -1478,8 +1531,11 @@ static void exec_rule(const struct rule *r, struct uevent *ev)
 				while ((tok = strsep(&p, " ")) != NULL) {
 					if (!*tok)
 						continue;
-					if (ev->applied.nsymlinks >= RULE_SYMLINK_MAX)
+					if (ev->applied.nsymlinks >= RULE_SYMLINK_MAX) {
+						logit(LOG_WARNING, "rules: %s:%d: SYMLINK limit reached, dropping %s",
+						      r->filename, r->lineno, tok);
 						break;
+					}
 					ev->applied.symlinks[ev->applied.nsymlinks] = strdup(tok);
 					if (ev->applied.symlinks[ev->applied.nsymlinks])
 						ev->applied.nsymlinks++;
@@ -1582,8 +1638,13 @@ static void exec_rule(const struct rule *r, struct uevent *ev)
 			break;
 
 		case KEY_OPTIONS:
-			logit(LOG_DEBUG, "rules: %s:%d: OPTIONS not supported: %s",
-			      r->filename, r->lineno, k->value ?: "");
+			if (k->value && strstr(k->value, "string_escape=replace"))
+				esc = 1;
+			else if (k->value && strstr(k->value, "string_escape=none"))
+				esc = 0;
+			else
+				logit(LOG_DEBUG, "rules: %s:%d: OPTIONS not supported: %s",
+				      r->filename, r->lineno, k->value ?: "");
 			break;
 
 		case KEY_LABEL:
